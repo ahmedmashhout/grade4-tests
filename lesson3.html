@@ -92,6 +92,27 @@ mark{background:#fde68a;border-radius:3px}
 .ph button{border:2px solid #cbd5e1;background:#f8fafc;border-radius:14px;padding:8px;font:inherit;cursor:pointer;color:var(--ink)}.ph button span{display:block;font-size:42px}.ph small{color:var(--mut)}
 .ph button.ok{border-color:#16a34a;background:#dcfce7}.ph button.no{border-color:var(--bad);background:#fee2e2}
 .upl{border:2px dashed #0284c7;border-radius:16px;padding:10px;background:#f0f9ff}
+
+#res{padding:0!important;overflow:hidden;border-radius:24px}
+.rhead{background:linear-gradient(160deg,#064e3b,#0f766e);padding:26px 18px;text-align:center;color:#fff}
+.rbadge{width:78px;height:78px;margin:0 auto 14px;border-radius:22px;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:36px}
+.rhead h2{margin:0;font-size:26px;line-height:1.2;font-weight:800;color:#fff}
+.rhead p{margin:8px 0 0;font-size:15px;color:#bbf7d0;font-weight:600}
+.rbody{padding:22px 16px 26px;text-align:center;background:#fff}
+.rname{font-size:24px;font-weight:800;color:#0f172a}
+.rclass{margin-top:4px;color:#059669;font-weight:800}
+.rscore{margin-top:18px;border:2px solid #a7f3d0;border-radius:20px;padding:18px 12px;background:#f8fffc}
+.rlabel{font-size:12px;letter-spacing:.12em;color:#64748b;font-weight:800}
+.rbig{font-size:46px;font-weight:800;color:#059669;line-height:1.1}
+.rbig span{font-size:20px;color:#94a3b8}
+.rpct{margin-top:6px;color:#334155;font-weight:800}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.rchip{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:10px 4px}
+.rchip small{display:block;color:#64748b;font-size:11px;font-weight:700}
+.rchip b{font-size:16px;color:#0f172a}
+#msg{font-weight:800;font-size:18px;margin:18px 0 10px;color:#0f172a}
+.rstatus{font-size:14px;font-weight:800;padding:12px;border-radius:14px;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
+.rstatus.w{background:#fffbeb;color:#92400e;border-color:#fcd34d}
 </style>
 </head>
 <body>
@@ -138,7 +159,24 @@ mark{background:#fde68a;border-radius:3px}
     <div id="tasks"></div>
     <button class="btn" id="fin" disabled>Finish & Send My Score ✅</button>
     <p class="err" id="e1" style="text-align:center"></p>
-    <section class="card hide" id="res"><div class="cb res"><div class="big" id="sc"></div><p id="msg"></p><p id="st"></p><a class="alt hide" id="alt" target="_blank" rel="noopener">If the score was not sent, tap here to send it</a></div></section>
+    <section class="card hide" id="res">
+      <div class="rhead"><div class="rbadge">🏅</div><h2>Exam Submitted Successfully!</h2><p dir="rtl">تم تسليم الاختبار وتسجيل نتيجتك بنجاح</p></div>
+      <div class="rbody">
+        <div class="rname" id="rn"></div><div class="rclass" id="rcl"></div>
+        <div class="rscore"><div class="rlabel">TOTAL SCORE</div><div class="rbig"><b id="sc"></b><span> / 18</span></div><div class="rpct" id="rp"></div>
+          <div class="rgrid">
+            <div class="rchip"><small>Theory</small><b id="b1"></b></div>
+            <div class="rchip"><small>Image</small><b id="b2"></b></div>
+            <div class="rchip"><small>+ Plus</small><b id="b3"></b></div>
+            <div class="rchip"><small>− Minus</small><b id="b4"></b></div>
+            <div class="rchip"><small>“ ” Quotes</small><b id="b5"></b></div>
+          </div>
+        </div>
+        <p id="msg"></p>
+        <div class="rstatus" id="st"></div>
+        <a class="alt hide" id="alt" target="_blank" rel="noopener">If the score was not sent, tap here to send it</a>
+      </div>
+    </section>
   </div>
 </main>
 <footer>Mr Ahmed Mashhout Abudalh • ا/ أحمد مشحوت أبوضلع</footer>
@@ -234,20 +272,26 @@ $("go").onclick=()=>{const n=$("nm").value.trim(),c=$("cl").value.trim();
  if(n.length<3||!c){$("e0").textContent="Please enter your name and class first / اكتب اسمك وفصلك أولاً";return}
  $("e0").textContent="";$("nm").disabled=$("cl").disabled=true;$("go").classList.add("hide");$("exam").classList.remove("hide");$("exam").scrollIntoView({behavior:"smooth"})};
 function tscore(t){const q=ans.q[t.k]||"";const r=run(t.data,q);const used=t.op(r.p);const ok=used&&r.vis.length>0&&r.vis.every(x=>t.exp.includes(x.id));return ok?2:used?1:0}
-$("fin").onclick=async()=>{if(done)return;done=true;$("fin").disabled=true;let s=0;
+$("fin").onclick=async()=>{if(done)return;done=true;$("fin").disabled=true;let s=0,th=0;
  const qs=document.querySelectorAll("#tf .q,#mc .q");
- TF.forEach((q,i)=>{const ok=ans.tf[i]===q[1];if(ok)s++;const b=qs[i].querySelectorAll(".o");b[q[1]?0:1].classList.add("ok");if(!ok)b[q[1]?1:0].classList.add("no")});
- MC.forEach((q,i)=>{const ok=ans.mc[i]===q[2];if(ok)s++;const b=qs[5+i].querySelectorAll(".o");b[q[2]].classList.add("ok");if(!ok)b[ans.mc[i]].classList.add("no")});
+ TF.forEach((q,i)=>{const ok=ans.tf[i]===q[1];if(ok){s++;th++}const b=qs[i].querySelectorAll(".o");b[q[1]?0:1].classList.add("ok");if(!ok)b[q[1]?1:0].classList.add("no")});
+ MC.forEach((q,i)=>{const ok=ans.mc[i]===q[2];if(ok){s++;th++}const b=qs[5+i].querySelectorAll(".o");b[q[2]].classList.add("ok");if(!ok)b[ans.mc[i]].classList.add("no")});
  document.querySelectorAll(".exp").forEach(e=>e.style.display="block");
- s+=(ans.cam?1:0)+(ans.okpic?1:0);
- T.forEach(t=>{const m=tscore(t);s+=m;$("f_"+t.k).innerHTML=`<div class="nt ${m===2?"":"w"}">${m===2?"🌟 Perfect! 2/2":"Correct search: <b>"+esc(t.best)+"</b> ("+m+"/2)"}</div>`});
- $("res").classList.remove("hide");$("sc").textContent=s+" / 18";
+ const img=(ans.cam?1:0)+(ans.okpic?1:0);s+=img;
+ const MAP={plus:"b3",minus:"b4",quote:"b5"};
+ T.forEach(t=>{const m=tscore(t);s+=m;$(MAP[t.k]).textContent=m+" / 2";$("f_"+t.k).innerHTML=`<div class="nt ${m===2?"":"w"}">${m===2?"🌟 Perfect! 2/2":"Correct search: <b>"+esc(t.best)+"</b> ("+m+"/2)"}</div>`});
+ $("b1").textContent=th+" / 10";$("b2").textContent=img+" / 2";
+ $("rn").textContent=$("nm").value.trim();
+ $("rcl").textContent="Class: "+$("cl").value.trim();
+ $("sc").textContent=s;$("rp").textContent="Percentage: "+Math.round(s/18*100)+"%";
  $("msg").textContent=s>=16?"🏆 Amazing! You are a Super Searcher!":s>=11?"🌟 Great job, Searcher!":"💪 Keep practicing – you can do it!";
- $("st").textContent="Sending your score…";$("res").scrollIntoView({behavior:"smooth"});
+ const st=$("st");st.className="rstatus";st.textContent="Sending your score… جاري إرسال الدرجة";
+ $("res").classList.remove("hide");$("res").scrollIntoView({behavior:"smooth"});
  const p=new URLSearchParams();p.set(E.name,$("nm").value.trim());p.set(E.cls,$("cl").value.trim());p.set(E.score,s);
  $("alt").href=FORM+"viewform?usp=pp_url&"+p.toString();
  try{await fetch(FORM+"formResponse",{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:p.toString()});
-  $("st").textContent="✅ Your score was sent to your teacher. تم إرسال درجتك للمعلم.";}catch(e){$("st").textContent="⚠️ Could not send automatically.";}
+  st.textContent="✔ Score recorded successfully in Google Form! / تم تسجيل الدرجة بنجاح";
+ }catch(e){st.className="rstatus w";st.textContent="⚠️ Could not send automatically / لم يُرسل تلقائيًا";}
  $("alt").classList.remove("hide")};
 $("nm").addEventListener("input",()=>{const ok=$("nm").value.trim().length>=3;$("clw").classList.toggle("hide",!ok);if(!ok)$("go").classList.add("hide")});
 $("nm").addEventListener("keydown",e=>{if(e.key==="Enter"&&$("nm").value.trim().length>=3){e.preventDefault();$("cl").focus()}});

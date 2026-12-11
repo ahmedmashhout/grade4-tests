@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tools of Scientific Exploration – Interactive Exam</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1220;--panel:#111c2e;--line:#1e3a3a;--g:#34d399;--g2:#059669;--ink:#0f172a;--mut:#64748b;--bad:#ef4444}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#fff;font-family:Cairo,system-ui,sans-serif;line-height:1.5}
+.top{display:flex;gap:14px;padding:22px 18px 14px;align-items:flex-start;flex-wrap:wrap}
+.ico{width:60px;height:60px;border-radius:16px;background:linear-gradient(135deg,#10b981,#047857);display:grid;place-items:center;font-size:28px;flex:none}
+.pill{display:inline-block;border:1px solid #17705a;background:#0f3b36;color:var(--g);border-radius:999px;padding:3px 14px;font-weight:600;font-size:14px}
+h1{margin:6px 0 0;font-size:22px;line-height:1.3}
+.by{margin:4px 18px 16px;display:inline-block;background:#162235;border:1px solid #2a3a50;border-radius:16px;padding:10px 18px}
+.by small{color:#94a3b8;font-size:12px;letter-spacing:.08em}
+.by b{display:block;color:var(--g);font-size:16px}
+.prog{display:flex;align-items:center;gap:12px;background:#060b16;border-block:1px solid var(--line);padding:8px 16px;position:sticky;top:0;z-index:50;font-size:14px;box-shadow:0 4px 14px #0009}
+
+.bar{flex:1;height:10px;border-radius:9px;background:#1a2638;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g2),var(--g));transition:width .4s}
+.prog b{color:var(--g)}
+.prog{flex-wrap:wrap;row-gap:2px}.pn2{color:#34d399;font-weight:600}.pn{flex:0 0 100%;font-size:11px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:720px;margin:20px auto;padding:0 14px 60px}
+.card{background:#fff;color:var(--ink);border-radius:28px;overflow:hidden;margin-bottom:22px;border:2px solid #1f4b43}
+.ch{background:linear-gradient(120deg,#0f1c2e,#065f46);color:#fff;padding:20px 22px}
+.ch h2{margin:0;font-size:22px}.ch p{margin:2px 0 8px;color:#a7f3d0}
+.tot{display:inline-block;border:1px solid #34d39966;background:#0b4a3c;color:#6ee7b7;border-radius:999px;padding:2px 14px;font-weight:600}
+.cb{padding:18px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.chip{border:1px solid #e2e8f0;background:#f8fafc;border-radius:16px;text-align:center;padding:10px 6px;font-size:14px;color:#334155}
+.chip b{display:block;font-size:20px;color:var(--ink)}
+.chip.g{background:#ecfdf5;border-color:#a7f3d0;color:#047857}.chip.g b{color:#047857}
+label{font-weight:800;display:block;margin:12px 0 4px}label span{color:var(--mut);font-weight:400}
+input[type=text]{width:100%;padding:14px;font:inherit;border:2px solid #dbe4ee;border-radius:16px}
+input:focus{outline:3px solid #34d39966;border-color:var(--g2)}
+.btn{display:block;width:100%;margin-top:16px;padding:14px;border:0;border-radius:16px;font:inherit;font-weight:800;font-size:18px;color:#fff;background:linear-gradient(135deg,#10b981,#047857);cursor:pointer}
+.btn:disabled{opacity:.5}
+.err{color:var(--bad);font-weight:600;min-height:22px;margin:6px 0 0}
+.q{padding:14px 0;border-bottom:1px dashed #cbd5e1}.q:last-child{border:0}
+.q p{margin:0 0 10px;font-weight:700}.q p small{color:var(--mut);font-weight:400;display:block}
+.opts{display:grid;gap:8px}
+.o{padding:12px 14px;border:2px solid #dbe4ee;border-radius:14px;background:#fff;font:inherit;text-align:left;cursor:pointer;color:var(--ink)}
+.o.sel{border-color:var(--g2);background:#ecfdf5;font-weight:700}
+.o.ok{border-color:#16a34a;background:#dcfce7}.o.no{border-color:var(--bad);background:#fee2e2}
+.tf{grid-template-columns:1fr 1fr}.tf .o{text-align:center}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.tool{padding:10px 14px;border-radius:999px;border:2px solid #cbd5e1;background:#f1f5f9;font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
+.tool.sky{background:#e0f2fe;border-color:#38bdf8}.tool.gnd{background:#fef3c7;border-color:#d97706}
+.tool.ok{outline:3px solid #16a34a}.tool.no{outline:3px solid var(--bad)}
+.zones{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:14px;font-weight:700;text-align:center}
+.zones div{border-radius:14px;padding:8px}.z1{background:#e0f2fe}.z2{background:#fef3c7}
+select{width:100%;padding:12px;font:inherit;border:2px solid #dbe4ee;border-radius:14px;background:#fff;color:var(--ink)}
+select.ok{border-color:#16a34a;background:#dcfce7}select.no{border-color:var(--bad);background:#fee2e2}
+.mis{margin:10px 0;padding:12px;border-radius:16px;background:#f0fdf4;border:1px solid #bbf7d0}
+.mis p{margin:0 0 6px;font-weight:700}
+.exp{font-size:14px;color:#047857;margin-top:6px;display:none}
+.res{text-align:center}.res .big{font-size:56px;font-weight:800;color:var(--g2);line-height:1.1}
+a.alt{color:var(--g2);font-weight:700}
+.scn{background:#fffbeb;border:1px solid #fcd34d;border-radius:16px;padding:12px;margin-bottom:12px}
+.scn span,.ar,.st span{display:block;direction:rtl;text-align:right;color:#475569;font-weight:400;font-size:15px;margin-top:4px}
+.stg{border:1px solid #cbd5e1;border-radius:20px;padding:12px;margin-bottom:14px;background:#f8fafc}
+.bd{display:inline-block;color:#fff;border-radius:999px;padding:2px 14px;font-weight:700;font-size:14px;margin-bottom:6px}
+.b1{background:#0284c7}.b2{background:#d97706}
+.st p{margin:0 0 4px;font-weight:700}
+.st .bd{display:inline-block;direction:ltr;font-weight:700;font-size:14px;margin-top:0;color:#fff}
+.op{display:block;width:100%;margin-top:8px;padding:10px;border:2px solid #cbd5e1;border-radius:14px;background:#fff;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;text-align:center}
+.op small{display:block;font-weight:400;color:var(--mut)}
+.op.sel{border-color:var(--g2);background:#ecfdf5}.op.ok{border-color:#16a34a;background:#dcfce7}.op.no{border-color:var(--bad);background:#fee2e2}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mt button{position:relative;display:block;width:100%;margin-bottom:8px;padding:10px 8px;border:2px solid #cbd5e1;border-radius:14px;background:#fff;font:inherit;color:var(--ink);cursor:pointer;min-height:64px;font-size:14px}
+.mt button small{display:block;color:var(--mut);direction:rtl}
+.mt .L{font-weight:800;font-size:15px}.mt .on{border-color:#0284c7;background:#e0f2fe}
+.mt .nb{position:absolute;top:-8px;right:-6px;width:24px;height:24px;border-radius:50%;color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
+.mt .ok{border-color:#16a34a;background:#dcfce7}.mt .no{border-color:var(--bad);background:#fee2e2}
+footer{text-align:center;color:#64748b;font-size:13px;padding:10px 0 30px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="ico">🛰️</div>
+    <div>
+      <span class="pill">Primary 4 • Unit 1 • Lesson 1</span>
+      <h1>Tools of Scientific Exploration – Interactive Exam</h1>
+    </div>
+  </div>
+  <div class="by"><small>PREPARED BY</small><b>Mr Ahmed Mashhout Abudalh</b><b dir="rtl">أ/ أحمد مشحوت أبوضلع</b></div>
+  </header>
+<div class="prog"><div class="pn">Primary 4 • Unit 1 • Lesson 1 — Tools of Scientific Exploration</div><div class="pn pn2">Mr Ahmed Mashhout Abudalh • ا/ أحمد مشحوت أبوضلع</div><span>Progress:</span><div class="bar"><i id="pb"></i></div><b id="pt">0 / 12</b></div>
+
+<main class="wrap">
+  <section class="card" id="info">
+    <div class="ch"><h2>🎓 Student Information</h2><p dir="rtl">بيانات الطالب (مطلوبة لتسجيل الدرجة)</p><span class="tot">Total: 14 Marks</span></div>
+    <div class="cb">
+      <div class="chips">
+        <div class="chip">True / False<b>5 Marks</b></div><div class="chip">Multiple Choice<b>5 Marks</b></div>
+        <div class="chip g">Task 1 (Treasure Hunt)<b>2 Marks</b></div><div class="chip g">Task 2 (Match-Up)<b>2 Marks</b></div>
+      </div>
+      <label for="nm">Student Name <span>(اسم الطالب)</span> <em style="color:#e11d48">*</em></label>
+      <input type="text" id="nm" placeholder="Enter your full name / اكتب اسمك..." autocomplete="name">
+      <div id="clw" class="hide">
+      <label for="cl">Class / Group <span>(الفصل)</span> <em style="color:#e11d48">*</em></label>
+      <input type="text" id="cl" placeholder="e.g. 4/2 / اكتب فصلك...">
+      </div>
+      <p class="err" id="e0"></p>
+      <button class="btn hide" id="go">Start the Exam 🚀 ابدأ الاختبار</button>
+    </div>
+  </section>
+
+  <div id="exam" class="hide">
+    <section class="card"><div class="ch"><h2>✅ Part 1: True / False</h2><p dir="rtl">صح أم خطأ</p><span class="tot">5 Marks</span></div><div class="cb" id="tf"></div></section>
+    <section class="card"><div class="ch"><h2>🎯 Part 2: Multiple Choice</h2><p dir="rtl">اختر الإجابة الصحيحة</p><span class="tot">5 Marks</span></div><div class="cb" id="mc"></div></section>
+    <section class="card"><div class="ch"><h2>🏺 Task 1: The Lost Treasure Hunt</h2><p dir="rtl">مهمة البحث عن الكنز المفقود</p><span class="tot">2 Marks</span></div>
+      <div class="cb"><div class="scn"><b>Mission:</b> You are the leader of an archaeological team in the desert. You have 4 steps to reach a buried treasure. Choose the right tool at each stage!
+        <span dir="rtl">أنت قائد فريق استكشاف أثري في الصحراء، ولديك 4 خطوات للوصول إلى كنز مدفون. اختر الأداة الصحيحة في كل مرحلة!</span></div>
+        <div id="hunt"></div></div></section>
+    <section class="card"><div class="ch"><h2>🔗 Task 2: Tool Match-Up</h2><p dir="rtl">صل كل أداة بوظيفتها</p><span class="tot">2 Marks</span></div>
+      <div class="cb"><p>Tap a tool, then tap what it does. Tap again to change. <span dir="rtl" class="ar">اضغط على الأداة ثم على وظيفتها.</span></p>
+        <div class="mt"><div id="mtL"></div><div id="mtR"></div></div></div></section>
+    <button class="btn" id="fin" disabled>Finish & Send My Score ✅</button>
+    <p class="err" id="e1" style="text-align:center"></p>
+    <section class="card hide" id="res"><div class="cb res"><div class="big" id="sc"></div><p id="msg"></p><p id="st"></p><a class="alt hide" id="alt" target="_blank" rel="noopener">If the score was not sent, tap here to send it</a></div></section>
+  </div>
+</main>
+<footer>Mr Ahmed Mashhout Abudalh • ا/ أحمد مشحوت أبوضلع</footer>
+
+<script>
+const FORM="https://docs.google.com/forms/d/e/1FAIpQLSeWqQp7xOvbJceM6o6H-LuCMwH4_mXvmU7hC2BlCwq_QUoANw/";
+const E={name:"entry.744018951",cls:"entry.991157010",score:"entry.453984918"};
+const TF=[
+["Satellites are used to take photographs of the Earth from above.",true,"Satellites take photos from above."],
+["Drones need a pilot sitting inside them to fly.",false,"Drones fly without a pilot on board."],
+["GPS is used to find the location of something using satellites.",true,"GPS uses satellites to find locations."],
+["GPR uses radar to find objects buried underground.",true,"GPR = ground radar."],
+["Magnetometers measure sound waves.",false,"They measure the magnetic field."]];
+const MC=[
+["Which tool finds the location of something using satellites?",["Drones","GPS","GPR","Rover C4"],1,"GPS"],
+["Rover C4 can create ___ images of the scanned area.",["2D","black-and-white","3D","music"],2,"3D images"],
+["Which of these is an “Above the ground” tool?",["Magnetometers","GPR","Rover C4","Drones"],3,"Satellites, Drones and GPS work above the ground."],
+["Magnetometers can find ___ underground.",["metal","water","air","clouds"],0,"They can find metal."],
+["GPR uses ___ to find buried objects.",["sound","radar","paint","wind"],1,"GPR uses radar."]];
+const ST=[
+["Stage 1: Quick Aerial Survey (Above the Ground)","المرحلة 1: المسح الجوي السريع","Your team reached a wide desert valley. You want close, detailed photos of the land from the air, controlled from far away before landing. Which tool do you choose?","وصل فريقك إلى وادٍ صحراوي واسع، وتريد التقاط صور قريبة ومفصلة للأرض من الجو عن طريق التحكم عن بُعد قبل النزول للموقع. أي أداة تختار؟",1,[["🚁","Drones","طائرات بدون طيار"],["📡","GPR","رادار مخترق للأرض"],["🧲","Magnetometers","قياس المغناطيسية"]],0],
+["Stage 2: Finding Coordinates (Above the Ground)","المرحلة 2: تحديد الإحداثيات","You noticed a suspicious area in the aerial photos. Now you want its exact location on the map using satellites so you can go there. Which tool do you use?","لاحظت في الصور الجوية منطقة مشبوهة، وتريد الآن تحديد موقعها الدقيق على الخريطة باستخدام الأقمار الصناعية لتتوجه إليها. أي أداة تستخدم؟",1,[["🧭","Rover C4","جهاز روفر C4"],["📍","GPS","نظام تحديد المواقع"],["🧲","Magnetometers","قياس المغناطيسية"]],1],
+["Stage 3: Magnetic Field Check (Under the Ground)","المرحلة 3: فحص المجال المغناطيسي","You arrived at the site and want to check if there is metal buried under the sand by measuring the magnetic field. Which tool do you choose?","وصلت إلى الموقع وتريد التأكد مما إذا كان هناك معدن مدفون تحت الرمال عن طريق قياس المجال المغناطيسي. أي أداة تختار؟",2,[["🛰️","Satellites","الأقمار الصناعية"],["🚁","Drones","طائرات بدون طيار"],["🧲","Magnetometers","أجهزة قياس المغناطيسية"]],2],
+["Stage 4: Depth and 3D Image (Under the Ground)","المرحلة 4: تحديد العمق والصورة ثلاثية الأبعاد","You detected a metal signal! Before digging, you want a 3D image to know the object's shape and depth exactly. Which tool do you choose?","رصدت إشارة معدن! قبل البدء في الحفر، تريد تكوين صورة ثلاثية الأبعاد (3D) لمعرفة شكل الجسم وعمقه بدقة. أي أداة تختار؟",2,[["📟","Rover C4","جهاز روفر C4"],["📍","GPS","نظام تحديد المواقع"],["🛰️","Satellites","الأقمار الصناعية"]],0]];
+const PR=[
+["Satellites","Photograph the Earth from space.","تلتقط صورًا للأرض من الفضاء"],
+["Drones","Fly with no pilot on board.","تطير بدون طيار"],
+["GPS","Finds the location of something using satellites.","تحدد موقع الشيء بالأقمار الصناعية"],
+["Rover C4","Creates 3D images of the scanned area.","ينشئ صورًا ثلاثية الأبعاد"],
+["Magnetometers","Measure the magnetic field.","تقيس المجال المغناطيسي"],
+["GPR","Uses radar to find buried objects.","يستخدم الرادار لإيجاد الأجسام المدفونة"]];
+const ORD=[3,0,5,1,4,2],COL=["#0284c7","#d97706","#7c3aed","#db2777","#059669","#dc2626"];
+const ans={tf:Array(5).fill(null),mc:Array(5).fill(null),s:Array(4).fill(-1),p:Array(6).fill(-1)};
+const $=id=>document.getElementById(id);let done=false;
+
+function prog(){
+ let n=ans.tf.filter(x=>x!==null).length+ans.mc.filter(x=>x!==null).length+(ans.s.every(x=>x>=0)?1:0)+(ans.p.every(x=>x>=0)?1:0);
+ $("pb").style.width=n/12*100+"%";$("pt").textContent=n+" / 12";$("fin").disabled=n<12||done;return n}
+TF.forEach((q,i)=>{const d=document.createElement("div");d.className="q";
+ d.innerHTML=`<p>${i+1}. ${q[0]}</p><div class="opts tf"><button class="o" data-v="1">✔ True</button><button class="o" data-v="0">✘ False</button></div><div class="exp">💡 ${q[2]}</div>`;
+ d.querySelectorAll(".o").forEach(b=>b.onclick=()=>{if(done)return;ans.tf[i]=b.dataset.v==="1";d.querySelectorAll(".o").forEach(x=>x.classList.toggle("sel",x===b));prog()});$("tf").appendChild(d)});
+MC.forEach((q,i)=>{const d=document.createElement("div");d.className="q";
+ d.innerHTML=`<p>${i+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button class="o" data-j="${j}">${o}</button>`).join("")}</div><div class="exp">💡 ${q[3]}</div>`;
+ d.querySelectorAll(".o").forEach(b=>b.onclick=()=>{if(done)return;ans.mc[i]=+b.dataset.j;d.querySelectorAll(".o").forEach(x=>x.classList.toggle("sel",x===b));prog()});$("mc").appendChild(d)});
+ST.forEach((g,i)=>{const d=document.createElement("div");d.className="stg st";
+ d.innerHTML=`<span class="bd ${g[4]==1?"b1":"b2"}" style="direction:ltr;text-align:left;color:#fff;margin:0 0 6px">${g[0]}</span><span>${g[1]}</span><p style="margin-top:8px">${g[2]}</p><span>${g[3]}</span>`+g[5].map((o,j)=>`<button class="op" data-j="${j}">${o[0]} ${o[1]}<small>${o[2]}</small></button>`).join("");
+ d.querySelectorAll(".op").forEach(b=>b.onclick=()=>{if(done)return;ans.s[i]=+b.dataset.j;d.querySelectorAll(".op").forEach(x=>x.classList.toggle("sel",x===b));prog()});$("hunt").appendChild(d)});
+let selT=null;
+function drawM(){const L=$("mtL"),R=$("mtR");L.innerHTML=R.innerHTML="";
+ PR.forEach((p,i)=>{const b=document.createElement("button");b.className="L"+(selT===i?" on":"");b.textContent=p[0];
+  if(ans.p[i]>=0)b.insertAdjacentHTML("beforeend",`<span class="nb" style="background:${COL[i]}">${i+1}</span>`);
+  if(done)b.classList.add(ans.p[i]===i?"ok":"no");
+  b.onclick=()=>{if(done)return;if(ans.p[i]>=0){ans.p[i]=-1}selT=i;drawM();prog()};L.appendChild(b)});
+ ORD.forEach(di=>{const b=document.createElement("button");b.innerHTML=`${PR[di][1]}<small>${PR[di][2]}</small>`;
+  const owner=ans.p.indexOf(di);
+  if(owner>=0)b.insertAdjacentHTML("beforeend",`<span class="nb" style="background:${COL[owner]}">${owner+1}</span>`);
+  if(done&&owner>=0)b.classList.add(owner===di?"ok":"no");
+  b.onclick=()=>{if(done||selT===null)return;if(owner>=0)ans.p[owner]=-1;ans.p[selT]=di;selT=null;drawM();prog()};R.appendChild(b)})}
+drawM();
+
+$("go").onclick=()=>{const n=$("nm").value.trim(),c=$("cl").value.trim();
+ if(n.length<3||!c){$("e0").textContent="Please enter your name and class first / اكتب اسمك وفصلك أولاً";return}
+ $("e0").textContent="";$("nm").disabled=$("cl").disabled=true;$("go").classList.add("hide");$("exam").classList.remove("hide");
+ $("exam").scrollIntoView({behavior:"smooth"})};
+
+$("fin").onclick=async()=>{
+ if(done)return;done=true;$("fin").disabled=true;
+ let s=0;
+ const qs=document.querySelectorAll("#tf .q,#mc .q");
+ TF.forEach((q,i)=>{const ok=ans.tf[i]===q[1];if(ok)s++;const b=qs[i].querySelectorAll(".o");b[q[1]?0:1].classList.add("ok");if(!ok)b[q[1]?1:0].classList.add("no")});
+ MC.forEach((q,i)=>{const ok=ans.mc[i]===q[2];if(ok)s++;const b=qs[5+i].querySelectorAll(".o");b[q[2]].classList.add("ok");if(!ok)b[ans.mc[i]].classList.add("no")});
+ document.querySelectorAll(".exp").forEach(e=>e.style.display="block");
+ let c1=0;document.querySelectorAll("#hunt .stg").forEach((d,i)=>{const bs=d.querySelectorAll(".op");const ok=ans.s[i]===ST[i][6];if(ok)c1++;bs[ST[i][6]].classList.add("ok");if(!ok)bs[ans.s[i]].classList.add("no")});
+ s+=c1===4?2:c1>=2?1:0;
+ let c2=ans.p.filter((v,i)=>v===i).length;s+=c2===6?2:c2>=4?1:0;drawM();
+ $("res").classList.remove("hide");$("sc").textContent=s+" / 14";
+ $("msg").textContent=s>=12?"🏆 Amazing! You are a Master Explorer!":s>=8?"🌟 Great job, Explorer!":"💪 Keep exploring – you can do it!";
+ $("st").textContent="Sending your score…";$("res").scrollIntoView({behavior:"smooth"});
+ const p=new URLSearchParams();p.set(E.name,$("nm").value.trim());p.set(E.cls,$("cl").value.trim());p.set(E.score,s);
+ $("alt").href=FORM+"viewform?usp=pp_url&"+p.toString();
+ try{await fetch(FORM+"formResponse",{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:p.toString()});
+  $("st").textContent="✅ Your score was sent to your teacher. تم إرسال درجتك للمعلم.";
+ }catch(e){$("st").textContent="⚠️ Could not send automatically.";}
+ $("alt").classList.remove("hide");
+};
+$("nm").addEventListener("input",()=>{const ok=$("nm").value.trim().length>=3;$("clw").classList.toggle("hide",!ok);if(!ok)$("go").classList.add("hide")});
+$("nm").addEventListener("keydown",e=>{if(e.key==="Enter"&&$("nm").value.trim().length>=3){e.preventDefault();$("cl").focus()}});
+$("cl").addEventListener("input",()=>$("go").classList.toggle("hide",!$("cl").value.trim()));
+$("cl").addEventListener("keydown",e=>{if(e.key==="Enter"&&$("cl").value.trim())$("go").click()});
+prog();
+(function(){const h=document.querySelector(".prog"),f=()=>document.documentElement.style.scrollPaddingTop=h.offsetHeight+10+"px";f();addEventListener("resize",f);addEventListener("load",f)})();
+</script>
+</body>
+</html>

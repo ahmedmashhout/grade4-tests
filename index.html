@@ -74,6 +74,16 @@ a.alt{color:var(--g2);font-weight:700}
 .mt .L{font-weight:800;font-size:15px}.mt .on{border-color:#0284c7;background:#e0f2fe}
 .mt .nb{position:absolute;top:-8px;right:-6px;width:24px;height:24px;border-radius:50%;color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
 .mt .ok{border-color:#16a34a;background:#dcfce7}.mt .no{border-color:var(--bad);background:#fee2e2}
+.rh{background:linear-gradient(160deg,#0f1c2e,#0b5a47);color:#fff;text-align:center;padding:26px 18px}
+.rh h2{margin:10px 0 2px;font-size:28px;line-height:1.2}.rh p{margin:0;color:#a7f3d0}
+.rb{display:inline-grid;place-items:center;width:84px;height:84px;border-radius:24px;background:#ffffff1f}
+.rc{text-align:center}.rn{font-size:30px;font-weight:800;color:var(--ink);margin-top:6px}.rcl{color:#047857;font-weight:700}
+.sb{border:2px solid #a7f3d0;background:#f8fafc;border-radius:22px;padding:16px 12px;margin-top:14px}
+.sb small{color:var(--mut);letter-spacing:.1em;font-weight:700}
+.rs b{font-size:64px;color:#047857;line-height:1.1}.rs span{font-size:28px;color:#94a3b8;font-weight:700}
+.rp{font-weight:800;border-bottom:1px solid #e2e8f0;padding-bottom:12px;margin-bottom:12px}
+.rg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rg div{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:8px 2px;font-size:13px;color:var(--mut)}.rg b{display:block;font-size:18px;color:var(--ink)}
+.rk{border-radius:16px;padding:12px;background:#f1f5f9;color:#475569;font-weight:600;font-size:14px}.rk.ok{background:#ecfdf5;border:1px solid #a7f3d0;color:#047857}.rk.w{background:#fff7ed;color:#c2410c}
 footer{text-align:center;color:#64748b;font-size:13px;padding:10px 0 30px}
 .hide{display:none}
 </style>
@@ -93,11 +103,11 @@ footer{text-align:center;color:#64748b;font-size:13px;padding:10px 0 30px}
 
 <main class="wrap">
   <section class="card" id="info">
-    <div class="ch"><h2>🎓 Student Information</h2><p dir="rtl">بيانات الطالب (مطلوبة لتسجيل الدرجة)</p><span class="tot">Total: 14 Marks</span></div>
+    <div class="ch"><h2>🎓 Student Information</h2><p dir="rtl">بيانات الطالب (مطلوبة لتسجيل الدرجة)</p><span class="tot">Total: 20 Marks</span></div>
     <div class="cb">
       <div class="chips">
         <div class="chip">True / False<b>5 Marks</b></div><div class="chip">Multiple Choice<b>5 Marks</b></div>
-        <div class="chip g">Task 1 (Treasure Hunt)<b>2 Marks</b></div><div class="chip g">Task 2 (Match-Up)<b>2 Marks</b></div>
+        <div class="chip g">Task 1 (Treasure Hunt)<b>4 Marks</b></div><div class="chip g">Task 2 (Match-Up)<b>6 Marks</b></div>
       </div>
       <label for="nm">Student Name <span>(اسم الطالب)</span> <em style="color:#e11d48">*</em></label>
       <input type="text" id="nm" placeholder="Enter your full name / اكتب اسمك..." autocomplete="name">
@@ -113,16 +123,20 @@ footer{text-align:center;color:#64748b;font-size:13px;padding:10px 0 30px}
   <div id="exam" class="hide">
     <section class="card"><div class="ch"><h2>✅ Part 1: True / False</h2><p dir="rtl">صح أم خطأ</p><span class="tot">5 Marks</span></div><div class="cb" id="tf"></div></section>
     <section class="card"><div class="ch"><h2>🎯 Part 2: Multiple Choice</h2><p dir="rtl">اختر الإجابة الصحيحة</p><span class="tot">5 Marks</span></div><div class="cb" id="mc"></div></section>
-    <section class="card"><div class="ch"><h2>🏺 Task 1: The Lost Treasure Hunt</h2><p dir="rtl">مهمة البحث عن الكنز المفقود</p><span class="tot">2 Marks</span></div>
+    <section class="card"><div class="ch"><h2>🏺 Task 1: The Lost Treasure Hunt</h2><p dir="rtl">مهمة البحث عن الكنز المفقود</p><span class="tot">4 Marks (1 each)</span></div>
       <div class="cb"><div class="scn"><b>Mission:</b> You are the leader of an archaeological team in the desert. You have 4 steps to reach a buried treasure. Choose the right tool at each stage!
         <span dir="rtl">أنت قائد فريق استكشاف أثري في الصحراء، ولديك 4 خطوات للوصول إلى كنز مدفون. اختر الأداة الصحيحة في كل مرحلة!</span></div>
         <div id="hunt"></div></div></section>
-    <section class="card"><div class="ch"><h2>🔗 Task 2: Tool Match-Up</h2><p dir="rtl">صل كل أداة بوظيفتها</p><span class="tot">2 Marks</span></div>
+    <section class="card"><div class="ch"><h2>🔗 Task 2: Tool Match-Up</h2><p dir="rtl">صل كل أداة بوظيفتها</p><span class="tot">6 Marks (1 each)</span></div>
       <div class="cb"><p>Tap a tool, then tap what it does. Tap again to change. <span dir="rtl" class="ar">اضغط على الأداة ثم على وظيفتها.</span></p>
         <div class="mt"><div id="mtL"></div><div id="mtR"></div></div></div></section>
     <button class="btn" id="fin" disabled>Finish & Send My Score ✅</button>
     <p class="err" id="e1" style="text-align:center"></p>
-    <section class="card hide" id="res"><div class="cb res"><div class="big" id="sc"></div><p id="msg"></p><p id="st"></p><a class="alt hide" id="alt" target="_blank" rel="noopener">If the score was not sent, tap here to send it</a></div></section>
+    <section class="card hide" id="res"><div class="rh"><div class="rb"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#6ee7b7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.5 7 21l5-2.5 5 2.5-1.5-7.5"/><circle cx="12" cy="9" r="2"/></svg></div><h2>Exam Submitted Successfully!</h2><p dir="rtl">تم تسليم الاختبار وتسجيل نتيجتك بنجاح</p></div>
+    <div class="cb rc"><div class="rn" id="rn"></div><div class="rcl" id="rcl"></div>
+      <div class="sb"><small>TOTAL SCORE</small><div class="rs"><b id="sc"></b> <span>/ 20</span></div><div class="rp" id="rp"></div>
+        <div class="rg"><div>Theory<b id="r1"></b></div><div>Task 1<b id="r2"></b></div><div>Task 2<b id="r3"></b></div></div></div>
+      <p id="msg" style="font-weight:800;font-size:18px;margin:14px 0 6px"></p><div class="rk" id="st"></div><a class="alt hide" id="alt" target="_blank" rel="noopener">If the score was not sent, tap here to send it</a></div></section>
   </div>
 </main>
 <footer>Mr Ahmed Mashhout Abudalh • ا/ أحمد مشحوت أبوضلع</footer>
@@ -159,8 +173,8 @@ const ans={tf:Array(5).fill(null),mc:Array(5).fill(null),s:Array(4).fill(-1),p:A
 const $=id=>document.getElementById(id);let done=false;
 
 function prog(){
- let n=ans.tf.filter(x=>x!==null).length+ans.mc.filter(x=>x!==null).length+(ans.s.every(x=>x>=0)?1:0)+(ans.p.every(x=>x>=0)?1:0);
- $("pb").style.width=n/12*100+"%";$("pt").textContent=n+" / 12";$("fin").disabled=n<12||done;return n}
+ let n=ans.tf.filter(x=>x!==null).length+ans.mc.filter(x=>x!==null).length+ans.s.filter(x=>x>=0).length+ans.p.filter(x=>x>=0).length;
+ $("pb").style.width=n/20*100+"%";$("pt").textContent=n+" / 20";$("fin").disabled=n<20||done;return n}
 TF.forEach((q,i)=>{const d=document.createElement("div");d.className="q";
  d.innerHTML=`<p>${i+1}. ${q[0]}</p><div class="opts tf"><button class="o" data-v="1">✔ True</button><button class="o" data-v="0">✘ False</button></div><div class="exp">💡 ${q[2]}</div>`;
  d.querySelectorAll(".o").forEach(b=>b.onclick=()=>{if(done)return;ans.tf[i]=b.dataset.v==="1";d.querySelectorAll(".o").forEach(x=>x.classList.toggle("sel",x===b));prog()});$("tf").appendChild(d)});
@@ -190,22 +204,23 @@ $("go").onclick=()=>{const n=$("nm").value.trim(),c=$("cl").value.trim();
 
 $("fin").onclick=async()=>{
  if(done)return;done=true;$("fin").disabled=true;
- let s=0;
+ let s=0,th=0;
  const qs=document.querySelectorAll("#tf .q,#mc .q");
- TF.forEach((q,i)=>{const ok=ans.tf[i]===q[1];if(ok)s++;const b=qs[i].querySelectorAll(".o");b[q[1]?0:1].classList.add("ok");if(!ok)b[q[1]?1:0].classList.add("no")});
- MC.forEach((q,i)=>{const ok=ans.mc[i]===q[2];if(ok)s++;const b=qs[5+i].querySelectorAll(".o");b[q[2]].classList.add("ok");if(!ok)b[ans.mc[i]].classList.add("no")});
+ TF.forEach((q,i)=>{const ok=ans.tf[i]===q[1];if(ok){s++;th++}const b=qs[i].querySelectorAll(".o");b[q[1]?0:1].classList.add("ok");if(!ok)b[q[1]?1:0].classList.add("no")});
+ MC.forEach((q,i)=>{const ok=ans.mc[i]===q[2];if(ok){s++;th++}const b=qs[5+i].querySelectorAll(".o");b[q[2]].classList.add("ok");if(!ok)b[ans.mc[i]].classList.add("no")});
  document.querySelectorAll(".exp").forEach(e=>e.style.display="block");
  let c1=0;document.querySelectorAll("#hunt .stg").forEach((d,i)=>{const bs=d.querySelectorAll(".op");const ok=ans.s[i]===ST[i][6];if(ok)c1++;bs[ST[i][6]].classList.add("ok");if(!ok)bs[ans.s[i]].classList.add("no")});
- s+=c1===4?2:c1>=2?1:0;
- let c2=ans.p.filter((v,i)=>v===i).length;s+=c2===6?2:c2>=4?1:0;drawM();
- $("res").classList.remove("hide");$("sc").textContent=s+" / 14";
- $("msg").textContent=s>=12?"🏆 Amazing! You are a Master Explorer!":s>=8?"🌟 Great job, Explorer!":"💪 Keep exploring – you can do it!";
- $("st").textContent="Sending your score…";$("res").scrollIntoView({behavior:"smooth"});
+ s+=c1;
+ let c2=ans.p.filter((v,i)=>v===i).length;s+=c2;drawM();
+ $("res").classList.remove("hide");$("sc").textContent=s;$("rn").textContent=$("nm").value.trim();$("rcl").textContent="Class: "+$("cl").value.trim();
+ $("rp").textContent="Percentage: "+Math.round(s/20*100)+"%";$("r1").textContent=th+" / 10";$("r2").textContent=c1+" / 4";$("r3").textContent=c2+" / 6";
+ $("msg").textContent=s>=17?"🏆 Amazing! You are a Master Explorer!":s>=12?"🌟 Great job, Explorer!":"💪 Keep exploring – you can do it!";
+ $("st").className="rk";$("st").textContent="Sending your score… جاري إرسال الدرجة";$("res").scrollIntoView({behavior:"smooth"});
  const p=new URLSearchParams();p.set(E.name,$("nm").value.trim());p.set(E.cls,$("cl").value.trim());p.set(E.score,s);
  $("alt").href=FORM+"viewform?usp=pp_url&"+p.toString();
  try{await fetch(FORM+"formResponse",{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:p.toString()});
-  $("st").textContent="✅ Your score was sent to your teacher. تم إرسال درجتك للمعلم.";
- }catch(e){$("st").textContent="⚠️ Could not send automatically.";}
+  $("st").className="rk ok";$("st").textContent="✔ Score recorded successfully in Google Form! / تم تسجيل الدرجة بنجاح";
+ }catch(e){$("st").className="rk w";$("st").textContent="⚠️ Could not send automatically / لم يُرسل تلقائيًا";}
  $("alt").classList.remove("hide");
 };
 $("nm").addEventListener("input",()=>{const ok=$("nm").value.trim().length>=3;$("clw").classList.toggle("hide",!ok);if(!ok)$("go").classList.add("hide")});

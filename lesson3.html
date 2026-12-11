@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Internet Search Processes – Interactive Exam</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1220;--panel:#111c2e;--line:#1e3a3a;--g:#34d399;--g2:#059669;--ink:#0f172a;--mut:#64748b;--bad:#ef4444}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#fff;font-family:Cairo,system-ui,sans-serif;line-height:1.5}
+.top{display:flex;gap:14px;padding:22px 18px 14px;align-items:flex-start;flex-wrap:wrap}
+.ico{width:60px;height:60px;border-radius:16px;background:linear-gradient(135deg,#10b981,#047857);display:grid;place-items:center;font-size:28px;flex:none}
+.pill{display:inline-block;border:1px solid #17705a;background:#0f3b36;color:var(--g);border-radius:999px;padding:3px 14px;font-weight:600;font-size:14px}
+h1{margin:6px 0 0;font-size:22px;line-height:1.3}
+.by{margin:4px 18px 16px;display:inline-block;background:#162235;border:1px solid #2a3a50;border-radius:16px;padding:10px 18px}
+.by small{color:#94a3b8;font-size:12px;letter-spacing:.08em}
+.by b{display:block;color:var(--g);font-size:16px}
+.prog{display:flex;align-items:center;gap:12px;background:#060b16;border-block:1px solid var(--line);padding:8px 16px;position:sticky;top:0;z-index:50;font-size:14px;box-shadow:0 4px 14px #0009}
+
+.bar{flex:1;height:10px;border-radius:9px;background:#1a2638;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g2),var(--g));transition:width .4s}
+.prog b{color:var(--g)}
+.prog{flex-wrap:wrap;row-gap:2px}.pn2{color:#34d399;font-weight:600}.pn{flex:0 0 100%;font-size:11px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:720px;margin:20px auto;padding:0 14px 60px}
+.card{background:#fff;color:var(--ink);border-radius:28px;overflow:hidden;margin-bottom:22px;border:2px solid #1f4b43}
+.ch{background:linear-gradient(120deg,#0f1c2e,#065f46);color:#fff;padding:20px 22px}
+.ch h2{margin:0;font-size:22px}.ch p{margin:2px 0 8px;color:#a7f3d0}
+.tot{display:inline-block;border:1px solid #34d39966;background:#0b4a3c;color:#6ee7b7;border-radius:999px;padding:2px 14px;font-weight:600}
+.cb{padding:18px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.chip{border:1px solid #e2e8f0;background:#f8fafc;border-radius:16px;text-align:center;padding:10px 6px;font-size:14px;color:#334155}
+.chip b{display:block;font-size:20px;color:var(--ink)}
+.chip.g{background:#ecfdf5;border-color:#a7f3d0;color:#047857}.chip.g b{color:#047857}
+label{font-weight:800;display:block;margin:12px 0 4px}label span{color:var(--mut);font-weight:400}
+input[type=text]{width:100%;padding:14px;font:inherit;border:2px solid #dbe4ee;border-radius:16px}
+input:focus{outline:3px solid #34d39966;border-color:var(--g2)}
+.btn{display:block;width:100%;margin-top:16px;padding:14px;border:0;border-radius:16px;font:inherit;font-weight:800;font-size:18px;color:#fff;background:linear-gradient(135deg,#10b981,#047857);cursor:pointer}
+.btn:disabled{opacity:.5}
+.err{color:var(--bad);font-weight:600;min-height:22px;margin:6px 0 0}
+.q{padding:14px 0;border-bottom:1px dashed #cbd5e1}.q:last-child{border:0}
+.q p{margin:0 0 10px;font-weight:700}.q p small{color:var(--mut);font-weight:400;display:block}
+.opts{display:grid;gap:8px}
+.o{padding:12px 14px;border:2px solid #dbe4ee;border-radius:14px;background:#fff;font:inherit;text-align:left;cursor:pointer;color:var(--ink)}
+.o.sel{border-color:var(--g2);background:#ecfdf5;font-weight:700}
+.o.ok{border-color:#16a34a;background:#dcfce7}.o.no{border-color:var(--bad);background:#fee2e2}
+.tf{grid-template-columns:1fr 1fr}.tf .o{text-align:center}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.tool{padding:10px 14px;border-radius:999px;border:2px solid #cbd5e1;background:#f1f5f9;font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
+.tool.sky{background:#e0f2fe;border-color:#38bdf8}.tool.gnd{background:#fef3c7;border-color:#d97706}
+.tool.ok{outline:3px solid #16a34a}.tool.no{outline:3px solid var(--bad)}
+.zones{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:14px;font-weight:700;text-align:center}
+.zones div{border-radius:14px;padding:8px}.z1{background:#e0f2fe}.z2{background:#fef3c7}
+select{width:100%;padding:12px;font:inherit;border:2px solid #dbe4ee;border-radius:14px;background:#fff;color:var(--ink)}
+select.ok{border-color:#16a34a;background:#dcfce7}select.no{border-color:var(--bad);background:#fee2e2}
+.mis{margin:10px 0;padding:12px;border-radius:16px;background:#f0fdf4;border:1px solid #bbf7d0}
+.mis p{margin:0 0 6px;font-weight:700}
+.exp{font-size:14px;color:#047857;margin-top:6px;display:none}
+.res{text-align:center}.res .big{font-size:56px;font-weight:800;color:var(--g2);line-height:1.1}
+a.alt{color:var(--g2);font-weight:700}
+.scn{background:#fffbeb;border:1px solid #fcd34d;border-radius:16px;padding:12px;margin-bottom:12px}
+.scn span,.ar,.st span{display:block;direction:rtl;text-align:right;color:#475569;font-weight:400;font-size:15px;margin-top:4px}
+.stg{border:1px solid #cbd5e1;border-radius:20px;padding:12px;margin-bottom:14px;background:#f8fafc}
+.bd{display:inline-block;color:#fff;border-radius:999px;padding:2px 14px;font-weight:700;font-size:14px;margin-bottom:6px}
+.b1{background:#0284c7}.b2{background:#d97706}
+.st p{margin:0 0 4px;font-weight:700}
+.st .bd{display:inline-block;direction:ltr;font-weight:700;font-size:14px;margin-top:0;color:#fff}
+.op{display:block;width:100%;margin-top:8px;padding:10px;border:2px solid #cbd5e1;border-radius:14px;background:#fff;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;text-align:center}
+.op small{display:block;font-weight:400;color:var(--mut)}
+.op.sel{border-color:var(--g2);background:#ecfdf5}.op.ok{border-color:#16a34a;background:#dcfce7}.op.no{border-color:var(--bad);background:#fee2e2}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mt button{position:relative;display:block;width:100%;margin-bottom:8px;padding:10px 8px;border:2px solid #cbd5e1;border-radius:14px;background:#fff;font:inherit;color:var(--ink);cursor:pointer;min-height:64px;font-size:14px}
+.mt button small{display:block;color:var(--mut);direction:rtl}
+.mt .L{font-weight:800;font-size:15px}.mt .on{border-color:#0284c7;background:#e0f2fe}
+.mt .nb{position:absolute;top:-8px;right:-6px;width:24px;height:24px;border-radius:50%;color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
+.mt .ok{border-color:#16a34a;background:#dcfce7}.mt .no{border-color:var(--bad);background:#fee2e2}
+footer{text-align:center;color:#64748b;font-size:13px;padding:10px 0 30px}
+.hide{display:none}
+.gb{display:flex;gap:8px;align-items:center;border:2px solid #cbd5e1;border-radius:999px;padding:6px 8px 6px 14px;background:#fff;margin:8px 0}
+.gb input{flex:1;min-width:0;border:0;padding:8px 4px;font:inherit;background:transparent;border-radius:0}.gb input:focus{outline:0}
+.gb button{border:0;border-radius:999px;background:#0284c7;color:#fff;font:inherit;font-weight:700;padding:8px 16px;cursor:pointer}
+.gb .cam{background:#fef3c7;font-size:20px;padding:6px 10px;animation:pl 1.6s infinite}
+@keyframes pl{50%{box-shadow:0 0 0 6px #fcd34d88}}@media(prefers-reduced-motion:reduce){.gb .cam{animation:none}}
+.qb{display:flex;gap:8px;margin:4px 0 8px;align-items:center;font-size:13px;color:var(--mut)}
+.qb button{border:2px solid #cbd5e1;background:#f1f5f9;border-radius:10px;font:inherit;font-weight:800;font-size:18px;padding:2px 14px;cursor:pointer;color:var(--ink)}
+.sr{padding:8px 4px;border-bottom:1px solid #e2e8f0}.sr small{color:#047857}.sr b{display:block;color:#1d4ed8}.sr p{margin:2px 0;font-size:14px;color:#334155}
+mark{background:#fde68a;border-radius:3px}
+.sr.hid{opacity:.5}.sr.hid b{text-decoration:line-through}.sr.hid em{color:var(--bad);font-size:13px;font-style:normal;font-weight:700}
+.nt{margin:8px 0;padding:10px 12px;border-radius:12px;background:#ecfdf5;border:1px solid #a7f3d0;font-size:14px}.nt.w{background:#fff7ed;border-color:#fed7aa}
+.cnt{font-size:13px;color:var(--mut);margin-top:8px}
+.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.ph button{border:2px solid #cbd5e1;background:#f8fafc;border-radius:14px;padding:8px;font:inherit;cursor:pointer;color:var(--ink)}.ph button span{display:block;font-size:42px}.ph small{color:var(--mut)}
+.ph button.ok{border-color:#16a34a;background:#dcfce7}.ph button.no{border-color:var(--bad);background:#fee2e2}
+.upl{border:2px dashed #0284c7;border-radius:16px;padding:10px;background:#f0f9ff}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="ico">🔎</div>
+    <div>
+      <span class="pill">Primary 4 • Unit 2 • Lesson 3</span>
+      <h1>Internet Search Processes – Interactive Exam</h1>
+    </div>
+  </div>
+  <div class="by"><small>PREPARED BY</small><b>Mr Ahmed Mashhout Abudalh</b><b dir="rtl">أ/ أحمد مشحوت أبوضلع</b></div>
+  </header>
+<div class="prog"><div class="pn">Primary 4 • Unit 2 • Lesson 3 — Internet Search Processes</div><div class="pn pn2">Mr Ahmed Mashhout Abudalh • ا/ أحمد مشحوت أبوضلع</div><span>Progress:</span><div class="bar"><i id="pb"></i></div><b id="pt">0 / 12</b></div>
+
+<main class="wrap">
+  <section class="card" id="info">
+    <div class="ch"><h2>🎓 Student Information</h2><p dir="rtl">بيانات الطالب (مطلوبة لتسجيل الدرجة)</p><span class="tot">Total: 18 Marks</span></div>
+    <div class="cb">
+      <div class="chips">
+        <div class="chip">True / False<b>5 Marks</b></div><div class="chip">Multiple Choice<b>5 Marks</b></div>
+        <div class="chip g">Task 1 (Image Search)<b>2 Marks</b></div><div class="chip g">Task 2 (+ Plus)<b>2 Marks</b></div>
+        <div class="chip g">Task 3 (− Minus)<b>2 Marks</b></div><div class="chip g">Task 4 (“ ” Quotes)<b>2 Marks</b></div>
+      </div>
+      <label for="nm">Student Name <span>(اسم الطالب)</span> <em style="color:#e11d48">*</em></label>
+      <input type="text" id="nm" placeholder="Enter your full name / اكتب اسمك..." autocomplete="name">
+      <div id="clw" class="hide">
+      <label for="cl">Class / Group <span>(الفصل)</span> <em style="color:#e11d48">*</em></label>
+      <input type="text" id="cl" placeholder="e.g. 4/2 / اكتب فصلك...">
+      </div>
+      <p class="err" id="e0"></p>
+      <button class="btn hide" id="go">Start the Exam 🚀 ابدأ الاختبار</button>
+    </div>
+  </section>
+  <div id="exam" class="hide">
+    <section class="card"><div class="ch"><h2>✅ Part 1: True / False</h2><p dir="rtl">صح أم خطأ</p><span class="tot">5 Marks</span></div><div class="cb" id="tf"></div></section>
+    <section class="card"><div class="ch"><h2>🎯 Part 2: Multiple Choice</h2><p dir="rtl">اختر الإجابة الصحيحة</p><span class="tot">5 Marks</span></div><div class="cb" id="mc"></div></section>
+    <section class="card"><div class="ch"><h2>📷 Task 1: Search with an Image</h2><p dir="rtl">البحث باستخدام الصورة</p><span class="tot">2 Marks</span></div>
+      <div class="cb"><div class="scn"><b>Mission:</b> You took a photo of an animal 🦒 at the zoo and you don't know its name. Use the camera button to search with the image instead of words.
+        <span>مهمتك: التقطت صورة لحيوان في حديقة الحيوان ولا تعرف اسمه. استخدم زر الكاميرا للبحث بالصورة بدلًا من الكلمات.</span></div>
+        <div class="gb"><input disabled placeholder="🔎 Search or upload an image"><button class="cam" id="cam" title="Camera">📷</button></div>
+        <div id="upl" class="upl hide"><b>Upload an image</b> <span class="ar">اختر الصورة التي التقطتها</span><div class="ph" id="ph"></div></div>
+        <div id="r1"></div></div></section>
+    <div id="tasks"></div>
+    <button class="btn" id="fin" disabled>Finish & Send My Score ✅</button>
+    <p class="err" id="e1" style="text-align:center"></p>
+    <section class="card hide" id="res"><div class="cb res"><div class="big" id="sc"></div><p id="msg"></p><p id="st"></p><a class="alt hide" id="alt" target="_blank" rel="noopener">If the score was not sent, tap here to send it</a></div></section>
+  </div>
+</main>
+<footer>Mr Ahmed Mashhout Abudalh • ا/ أحمد مشحوت أبوضلع</footer>
+<script>
+const FORM="https://docs.google.com/forms/d/e/1FAIpQLSeWqQp7xOvbJceM6o6H-LuCMwH4_mXvmU7hC2BlCwq_QUoANw/";
+const E={name:"entry.744018951",cls:"entry.991157010",score:"entry.453984918"};
+const TF=[
+["Safe browsers can warn you before you enter an unsafe website.",true,"Choose browsers that warn you."],
+["If you get a warning message, you should ignore it and continue.",false,"Talk to your teacher or a family member and avoid the site."],
+["Limiting your screen time can reduce eye strain.",true,"It also gives time for reading and exercising."],
+["To ignore a word in your search, add the + sign before the word.",false,"Use the − sign to ignore a word."],
+["Putting a phrase inside quotation marks narrows the search to the exact wording.",true,"Quotation marks search for the exact phrase."]];
+const MC=[
+["If you get a warning message, what should you do?",["Click OK and keep going","Talk to your teacher or a family member","Download the app","Share it with strangers"],1,"Ask an adult to help you handle it wisely."],
+["To include a word in your search results, you add the ___ sign before the word.",["−","+","#","?"],1,"+ means the word must be included."],
+["To search for a particular phrase, put it inside:",["brackets ( )","quotation marks “ ”","stars * *","arrows < >"],1,"Quotation marks find the exact phrase."],
+["To search for information about a picture you have, you can:",["Type a long story","Use the camera button and upload your image","Turn off the screen","Ask a stranger"],1,"Image search uses the camera button."],
+["Which is a benefit of limiting your screen time?",["More eye strain","Less concentration","More time for reading and exercising","Less physical activity"],2,"It leads to a healthy and balanced lifestyle."]];
+const STOP=["the","and","how","where","or"];
+const D=(a)=>a.map(x=>({id:x[0],site:x[1],t:x[2],p:x[3]}));
+const T=[
+{k:"plus",ti:"➕ Task 2: Search with +",ar:"البحث باستخدام +",en:"You are searching for “jaguar”, but you only want pages about the <b>animal</b>. Add <b>+</b> before the word <b>animal</b>, then press Search.",ara:"تبحث عن «jaguar» وتريد صفحات عن الحيوان فقط. أضف علامة + قبل كلمة animal ثم اضغط Search.",base:"jaguar",best:"jaguar +animal",tip:"Try: jaguar +animal",op:p=>p.must.length>0,exp:["1","3","6"],data:D([
+["1","wildlife.org","Jaguar – big cat of the rainforest","The jaguar is a strong animal that lives in forests and swims well."],
+["2","fastcars.com","Jaguar F-Type: fast sports car","Check the speed, price and colours of this new car."],
+["3","kidsnature.org","Jaguar facts for kids","Learn about jaguar spots, food and baby animal cubs."],
+["4","carnews.com","Jaguar cars: new models","See the newest Jaguar car models and engines."],
+["5","playnow.com","Jaguar Run – free online game","Play the jaguar game and collect coins."],
+["6","zoo.org","Where do jaguars live?","Animal habitats: jaguars live in South America."]])},
+{k:"minus",ti:"➖ Task 3: Search with −",ar:"البحث باستخدام −",en:"You are doing a science project about the animal “mouse”. Remove the <b>computer</b> pages by adding <b>-</b> (minus) before the word <b>computer</b>, then press Search.",ara:"تعمل مشروعًا علميًا عن حيوان «mouse». احذف صفحات الكمبيوتر بإضافة علامة - قبل كلمة computer ثم اضغط Search.",base:"mouse",best:"mouse -computer",tip:"Try: mouse -computer",op:p=>p.not.length>0,exp:["1","4","6"],data:D([
+["1","animals.org","Mouse – a small animal","A mouse is a tiny animal that loves cheese and seeds."],
+["2","shop.com","Best computer mouse for school","Compare each wireless computer mouse by price."],
+["3","techstore.com","Wireless mouse – buy now","This mouse works with any laptop or computer."],
+["4","nature.org","House mouse facts","Where do mice live? In homes, fields and gardens."],
+["5","help.com","How to clean your mouse","Clean your computer mouse with a soft cloth."],
+["6","garden.org","Field mouse in the garden","Photos of a field mouse eating seeds."]])},
+{k:"quote",ti:"❝ ❞ Task 4: Search with Quotation Marks",ar:"البحث باستخدام علامتي التنصيص",en:"You want pages with the exact phrase <b>healthy lifestyle</b>. Put the phrase inside quotation marks <b>“ ”</b>, then press Search.",ara:"تريد صفحات بها العبارة الدقيقة healthy lifestyle. ضع العبارة بين علامتي تنصيص “ ” ثم اضغط Search.",base:"healthy lifestyle",best:'"healthy lifestyle"',tip:'Try: "healthy lifestyle"',op:p=>p.phr.length>0,exp:["1","4"],data:D([
+["1","health.org","A healthy lifestyle for kids","Eat well, sleep early and exercise to keep a healthy lifestyle."],
+["2","food.com","Healthy snacks for a happy lifestyle","Fruit and nuts are healthy snacks."],
+["3","blog.com","Lifestyle blog: travel and fashion","Read about travel, style and home ideas."],
+["4","school.org","Screen time and a healthy lifestyle","Short screen time gives a balanced, healthy lifestyle."],
+["5","fit.com","Keep your body healthy","Drink water and sleep well to stay healthy."],
+["6","cook.com","Healthy food recipes","Easy healthy recipes your family will love."]])}];
+const PH=[["🦒","zoo_photo.jpg",1],["🍕","lunch.jpg",0],["🚗","street.jpg",0]].sort(()=>Math.random()-.5);
+const R1={"🦒":["Giraffe – the tallest land animal","Giraffes live in Africa and eat leaves from tall trees.","🦒 🦒 🦒"],"🍕":["Pizza – a popular food","This is a pizza, not your zoo animal.","🍕 🍕 🍕"],"🚗":["Car – a road vehicle","This is a car, not your zoo animal.","🚗 🚗 🚗"]};
+const ans={tf:Array(5).fill(null),mc:Array(5).fill(null),cam:false,pick:null,okpic:false,q:{plus:null,minus:null,quote:null}};
+const $=id=>document.getElementById(id);let done=false;
+const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const stem=w=>{w=w.toLowerCase().replace(/[^a-z0-9]/g,"");return w.length>3&&w.endsWith("s")&&!w.endsWith("ss")?w.slice(0,-1):w};
+const norm=t=>t.toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+function parse(q){q=q.replace(/[“”„]/g,'"').replace(/[−–—‑]/g,"-");
+ const phr=[...q.matchAll(/"([^"]+)"/g)].map(m=>norm(m[1])).filter(Boolean);
+ const rest=q.replace(/"[^"]*"/g," ").replace(/"/g," ");const p={plain:[],must:[],not:[],phr};
+ rest.split(/\s+/).filter(Boolean).forEach(t=>{const op=t[0]==="+"||t[0]==="-"?t[0]:"";const w=stem(op?t.slice(1):t);if(!w||STOP.includes(w))return;
+  (op==="+"?p.must:op==="-"?p.not:p.plain).push(w)});return p}
+function run(data,q){const p=parse(q);const any=[...p.plain,...p.must,...p.phr.flatMap(x=>x.split(" ").map(stem))];const vis=[],hid=[];
+ data.forEach(it=>{const txt=it.t+" "+it.p;const W=new Set(txt.split(/[^A-Za-z0-9]+/).map(stem));const N=norm(txt);
+  const sc=any.filter(w=>W.has(w)).length+p.phr.filter(x=>N.includes(x)).length*2;if(!any.some(w=>W.has(w)))return;
+  const why=[];p.must.forEach(w=>{if(!W.has(w))why.push("missing +"+w)});p.not.forEach(w=>{if(W.has(w))why.push("has -"+w)});p.phr.forEach(x=>{if(!N.includes(x))why.push("not the exact phrase")});
+  (why.length?hid:vis).push({...it,sc,why})});
+ vis.sort((a,b)=>b.sc-a.sc);return{p,vis,hid,any}}
+function hl(t,any){return esc(t).replace(/[A-Za-z0-9]+/g,w=>any.includes(stem(w))?"<mark>"+w+"</mark>":w)}
+function item(it,any,h){return `<div class="sr${h?" hid":""}"><small>${it.site}</small><b>${hl(it.t,any)}</b><p>${hl(it.p,any)}</p>${h?"<em>✖ Hidden: "+it.why.join(", ")+"</em>":""}</div>`}
+function prog(){const n=ans.tf.filter(x=>x!==null).length+ans.mc.filter(x=>x!==null).length+(ans.pick?1:0)+T.filter(t=>ans.q[t.k]!==null).length;
+ $("pb").style.width=n/14*100+"%";$("pt").textContent=n+" / 14";$("fin").disabled=n<14||done;return n}
+TF.forEach((q,i)=>{const d=document.createElement("div");d.className="q";
+ d.innerHTML=`<p>${i+1}. ${q[0]}</p><div class="opts tf"><button class="o">✔ True</button><button class="o">✘ False</button></div><div class="exp">💡 ${q[2]}</div>`;
+ d.querySelectorAll(".o").forEach((b,j)=>b.onclick=()=>{if(done)return;ans.tf[i]=j===0;d.querySelectorAll(".o").forEach(x=>x.classList.toggle("sel",x===b));prog()});$("tf").appendChild(d)});
+MC.forEach((q,i)=>{const d=document.createElement("div");d.className="q";
+ d.innerHTML=`<p>${i+1}. ${q[0]}</p><div class="opts">${q[1].map(o=>`<button class="o">${o}</button>`).join("")}</div><div class="exp">💡 ${q[3]}</div>`;
+ d.querySelectorAll(".o").forEach((b,j)=>b.onclick=()=>{if(done)return;ans.mc[i]=j;d.querySelectorAll(".o").forEach(x=>x.classList.toggle("sel",x===b));prog()});$("mc").appendChild(d)});
+// Task 1
+$("cam").onclick=()=>{if(done)return;ans.cam=true;$("upl").classList.remove("hide")};
+PH.forEach(p=>{const b=document.createElement("button");b.innerHTML=`<span>${p[0]}</span><small>${p[1]}</small>`;
+ b.onclick=()=>{if(done||!ans.cam)return;ans.pick=p[0];if(p[2])ans.okpic=true;
+  document.querySelectorAll("#ph button").forEach(x=>x.classList.remove("ok","no"));b.classList.add(p[2]?"ok":"no");
+  const r=R1[p[0]];$("r1").innerHTML=`<div class="cnt">Results for your image ${p[0]}</div><div class="sr"><small>images.search</small><b>${r[0]}</b><p>${r[1]}</p><p style="font-size:30px">${r[2]}</p></div><div class="nt ${p[2]?"":"w"}">${p[2]?"✅ Great! The camera button found your animal without typing a word!":"⚠️ That's not your zoo photo 🦒. Pick the right picture."}</div>`;prog()};$("ph").appendChild(b)});
+// Tasks 2-4
+T.forEach(t=>{const c=document.createElement("section");c.className="card";
+ c.innerHTML=`<div class="ch"><h2>${t.ti}</h2><p dir="rtl">${t.ar}</p><span class="tot">2 Marks</span></div><div class="cb"><div class="scn"><b>Mission:</b> ${t.en}<span>${t.ara}</span></div>
+ <div class="qb">Tap to add: <button data-i="+">+</button><button data-i="-">−</button><button data-i='""'>“ ”</button></div>
+ <div class="gb"><input type="text" id="q_${t.k}" value="${t.base}" autocomplete="off" autocapitalize="off" spellcheck="false"><button>Search</button></div>
+ <div id="o_${t.k}"><div class="cnt">Edit the search above, then press <b>Search</b> 👆 (${t.tip})</div></div><div id="f_${t.k}"></div></div>`;
+ const inp=c.querySelector("input");
+ c.querySelectorAll(".qb button").forEach(b=>b.onclick=()=>{if(done)return;const v=b.dataset.i,s=inp.selectionStart??inp.value.length,e=inp.selectionEnd??s;inp.value=inp.value.slice(0,s)+v+inp.value.slice(e);const pos=s+(v.length===2?1:v.length);inp.focus();inp.setSelectionRange(pos,pos)});
+ const go=()=>{if(done)return;const q=inp.value.trim();if(!q)return;ans.q[t.k]=q;const r=run(t.data,q);
+  const all=r.vis.length+r.hid.length;const used=t.op(r.p);let note;
+  if(used&&r.hid.length)note=`<div class="nt">✅ Your operator worked! <b>${r.hid.length}</b> page(s) were hidden and <b>${r.vis.length}</b> stayed. Look at the faded pages below 👇</div>`;
+  else if(used)note=`<div class="nt w">You used the operator, but nothing was hidden. Check the word you typed.</div>`;
+  else note=`<div class="nt w">No special sign yet – all ${all} pages are shown, even the wrong ones. ${t.tip}</div>`;
+  $("o_"+t.k).innerHTML=`<div class="cnt">About ${r.vis.length} result(s) for: <b>${esc(q)}</b></div>${r.vis.map(x=>item(x,r.any,0)).join("")||"<p>No results found.</p>"}${note}${r.hid.map(x=>item(x,r.any,1)).join("")}`;prog()};
+ c.querySelector(".gb button").onclick=go;inp.onkeydown=e=>{if(e.key==="Enter")go()};$("tasks").appendChild(c)});
+$("go").onclick=()=>{const n=$("nm").value.trim(),c=$("cl").value.trim();
+ if(n.length<3||!c){$("e0").textContent="Please enter your name and class first / اكتب اسمك وفصلك أولاً";return}
+ $("e0").textContent="";$("nm").disabled=$("cl").disabled=true;$("go").classList.add("hide");$("exam").classList.remove("hide");$("exam").scrollIntoView({behavior:"smooth"})};
+function tscore(t){const q=ans.q[t.k]||"";const r=run(t.data,q);const used=t.op(r.p);const ok=used&&r.vis.length>0&&r.vis.every(x=>t.exp.includes(x.id));return ok?2:used?1:0}
+$("fin").onclick=async()=>{if(done)return;done=true;$("fin").disabled=true;let s=0;
+ const qs=document.querySelectorAll("#tf .q,#mc .q");
+ TF.forEach((q,i)=>{const ok=ans.tf[i]===q[1];if(ok)s++;const b=qs[i].querySelectorAll(".o");b[q[1]?0:1].classList.add("ok");if(!ok)b[q[1]?1:0].classList.add("no")});
+ MC.forEach((q,i)=>{const ok=ans.mc[i]===q[2];if(ok)s++;const b=qs[5+i].querySelectorAll(".o");b[q[2]].classList.add("ok");if(!ok)b[ans.mc[i]].classList.add("no")});
+ document.querySelectorAll(".exp").forEach(e=>e.style.display="block");
+ s+=(ans.cam?1:0)+(ans.okpic?1:0);
+ T.forEach(t=>{const m=tscore(t);s+=m;$("f_"+t.k).innerHTML=`<div class="nt ${m===2?"":"w"}">${m===2?"🌟 Perfect! 2/2":"Correct search: <b>"+esc(t.best)+"</b> ("+m+"/2)"}</div>`});
+ $("res").classList.remove("hide");$("sc").textContent=s+" / 18";
+ $("msg").textContent=s>=16?"🏆 Amazing! You are a Super Searcher!":s>=11?"🌟 Great job, Searcher!":"💪 Keep practicing – you can do it!";
+ $("st").textContent="Sending your score…";$("res").scrollIntoView({behavior:"smooth"});
+ const p=new URLSearchParams();p.set(E.name,$("nm").value.trim());p.set(E.cls,$("cl").value.trim());p.set(E.score,s);
+ $("alt").href=FORM+"viewform?usp=pp_url&"+p.toString();
+ try{await fetch(FORM+"formResponse",{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:p.toString()});
+  $("st").textContent="✅ Your score was sent to your teacher. تم إرسال درجتك للمعلم.";}catch(e){$("st").textContent="⚠️ Could not send automatically.";}
+ $("alt").classList.remove("hide")};
+$("nm").addEventListener("input",()=>{const ok=$("nm").value.trim().length>=3;$("clw").classList.toggle("hide",!ok);if(!ok)$("go").classList.add("hide")});
+$("nm").addEventListener("keydown",e=>{if(e.key==="Enter"&&$("nm").value.trim().length>=3){e.preventDefault();$("cl").focus()}});
+$("cl").addEventListener("input",()=>$("go").classList.toggle("hide",!$("cl").value.trim()));
+$("cl").addEventListener("keydown",e=>{if(e.key==="Enter"&&$("cl").value.trim())$("go").click()});
+prog();
+(function(){const h=document.querySelector(".prog"),f=()=>document.documentElement.style.scrollPaddingTop=h.offsetHeight+10+"px";f();addEventListener("resize",f);addEventListener("load",f)})();
+</script>
+</body>
+</html>

@@ -144,6 +144,51 @@ footer{text-align:center;color:#64748b;font-size:13px;padding:10px 0 30px}
 <script>
 const FORM="https://docs.google.com/forms/d/e/1FAIpQLSeWqQp7xOvbJceM6o6H-LuCMwH4_mXvmU7hC2BlCwq_QUoANw/";
 const E={name:"entry.744018951",cls:"entry.991157010",score:"entry.453984918"};
+
+    /* الإرسال عن طريق iframe مخفي: بنعرف إنه وصل لما الـiframe يحمّل صفحة جوجل. */
+    function postToForm(actionUrl, params, timeoutMs) {
+      return new Promise(function (resolve) {
+        var name = "gform_" + Date.now() + "_" + Math.floor(Math.random() * 1e6);
+        var iframe = document.createElement("iframe");
+        iframe.name = name;
+        iframe.setAttribute("aria-hidden", "true");
+        iframe.style.cssText = "position:absolute;width:0;height:0;border:0;visibility:hidden";
+        var form = document.createElement("form");
+        form.method = "POST";
+        form.action = actionUrl;
+        form.target = name;
+        form.style.display = "none";
+        params.forEach(function (v, k) {
+          var i = document.createElement("input");
+          i.type = "hidden"; i.name = k; i.value = v;
+          form.appendChild(i);
+        });
+        var done = false;
+        function finish(ok) {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          try { form.remove(); } catch (e) {}
+          setTimeout(function () { try { iframe.remove(); } catch (e) {} }, 2000);
+          resolve(ok);
+        }
+        var timer = setTimeout(function () { finish(false); }, timeoutMs || 15000);
+        var blankReady = false;
+        function start() {
+          if (done) return;
+          document.body.appendChild(form);
+          try { form.submit(); } catch (e) { finish(false); }
+        }
+        iframe.addEventListener("load", function () {
+          if (!blankReady) { blankReady = true; start(); return; }
+          finish(true);
+        });
+        iframe.src = "about:blank";
+        document.body.appendChild(iframe);
+        setTimeout(function () { if (!blankReady) { blankReady = true; start(); } }, 150);
+      });
+    }
+
 const TF=[
 ["Satellites are used to take photographs of the Earth from above.",true,"Satellites take photos from above."],
 ["Drones need a pilot sitting inside them to fly.",false,"Drones fly without a pilot on board."],
@@ -218,9 +263,17 @@ $("fin").onclick=async()=>{
  $("st").className="rk";$("st").textContent="Sending your score… جاري إرسال الدرجة";$("res").scrollIntoView({behavior:"smooth"});
  const p=new URLSearchParams();p.set(E.name,$("nm").value.trim());p.set(E.cls,$("cl").value.trim());p.set(E.score,s);
  $("alt").href=FORM+"viewform?usp=pp_url&"+p.toString();
- try{await fetch(FORM+"formResponse",{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:p.toString()});
-  $("st").className="rk ok";$("st").textContent="✔ Score recorded successfully in Google Form! / تم تسجيل الدرجة بنجاح";
- }catch(e){$("st").className="rk w";$("st").textContent="⚠️ Could not send automatically / لم يُرسل تلقائيًا";}
+ const sendScore = async function(){
+  $("st").className="rk";$("st").textContent="Sending your score… / بيتم إرسال النتيجة للشيت…";
+  const ok = await postToForm(FORM+"formResponse", p);
+  if(ok){ $("st").className="rk ok";$("st").textContent="✔ تم التسجيل ✓ / Recorded in the sheet ✓"; }
+  else {
+    $("st").className="rk w";
+    $("st").innerHTML='⚠️ الإرسال ما وصلش — <button type="button" id="resendScoreBtn" style="text-decoration:underline;font-weight:800">إعادة الإرسال</button> / Submission did not reach the sheet';
+    const rb=document.getElementById("resendScoreBtn"); if(rb) rb.addEventListener("click", sendScore);
+  }
+};
+await sendScore();
  $("alt").classList.remove("hide");
 };
 $("nm").addEventListener("input",()=>{const ok=$("nm").value.trim().length>=3;$("clw").classList.toggle("hide",!ok);if(!ok)$("go").classList.add("hide")});

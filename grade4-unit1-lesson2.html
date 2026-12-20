@@ -79,27 +79,56 @@ input,textarea{font-family:inherit}
 .opt.on .k{background:#059669;color:#fff}
 
 /* simulation tasks */
-.sim{background:#f8fafc;border:1px solid #e2e8f0;border-radius:18px;padding:12px;margin-top:12px}
-.sim-h{display:flex;align-items:center;gap:8px;justify-content:space-between}
-.sim-h .t{font-size:13px;font-weight:900;color:#0f172a}
-.sim-h .t .en{font-size:11px;color:#64748b;font-weight:700;display:block}
-.sim-h .b{background:#0f172a;color:#6ee7b7;font-size:11px;font-weight:900;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.sim{background:#f8fafc;border:1px solid #e2e8f0;border-radius:20px;padding:14px;margin-bottom:14px}
+.sim:last-child{margin-bottom:0}
+.sim-h{display:flex;align-items:center;gap:10px;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid #e2e8f0}
+.sim-h .qn.task{width:auto;min-width:38px;padding:0 10px;height:32px;background:#059669;color:#fff;font-size:12px;border-radius:10px}
+.sim-t{flex:1;min-width:0}
+.sim-t .s-en{font-size:14px;font-weight:900;color:#0f172a;line-height:1.4}
+.sim-t .s-ar{font-size:12.5px;font-weight:800;color:#475569;direction:rtl;text-align:right;margin-top:2px}
+.sim-h .b{background:#0f172a;color:#6ee7b7;font-size:11.5px;font-weight:900;padding:4px 10px;border-radius:999px;white-space:nowrap}
 .sim-h .b.full{background:#059669;color:#fff}
-.sim-note{font-size:11px;font-weight:700;color:#64748b;margin:6px 0 0}
-.pool{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;min-height:44px}
-.chip{background:#fff;border:2px solid #cbd5e1;border-radius:12px;padding:8px 11px;font-size:12.5px;font-weight:800;color:#0f172a;cursor:pointer;line-height:1.35}
+.story{display:flex;gap:10px;align-items:flex-start;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:14px;padding:11px 12px;margin-top:12px}
+.story .av{font-size:28px;line-height:1;flex:none;margin-top:2px}
+.story .sa{font-size:12.5px;font-weight:800;color:#065f46;line-height:1.7;margin:0}
+.story .se{font-size:11.5px;font-weight:700;color:#047857;margin:4px 0 0;line-height:1.5}
+.sim-note{font-size:11.5px;font-weight:700;color:#64748b;margin:10px 0 0;direction:rtl;text-align:right}
+.pool{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px;margin-top:10px;min-height:44px}
+.pool.wide{grid-template-columns:1fr}
+.chip{display:flex;align-items:center;gap:9px;text-align:right;background:#fff;border:2px solid #cbd5e1;border-radius:14px;padding:10px 12px;font-size:12.5px;font-weight:800;color:#0f172a;cursor:pointer;line-height:1.35;min-height:52px;width:100%;transition:transform .15s,border-color .15s,box-shadow .15s}
+.chip:active{transform:scale(.98)}
 .chip.sel{border-color:#f59e0b;background:#fffbeb;box-shadow:0 0 0 3px #fde68a}
 .chip.done{border-color:#a7f3d0;background:#ecfdf5;color:#065f46;cursor:default}
 .chip.bad{animation:shake .35s}
-.chip .en{font-size:11px;color:#475569;display:block;font-weight:700}
-.bins{display:grid;gap:8px;margin-top:10px}
-.bin{border:2px dashed #cbd5e1;border-radius:14px;padding:9px 11px;background:#fff;cursor:pointer}
-.bin .bt{font-size:12px;font-weight:900;color:#334155}
-.bin .bt .en{font-size:10.5px;color:#64748b;font-weight:700;display:block}
-.bin .got{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
-.bin .got span{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:8px;padding:2px 7px;font-size:11px;font-weight:800}
-.bin.hot{border-color:#f59e0b;background:#fffbeb}
+.chip .ci{font-size:22px;line-height:1;flex:none}
+.chip .ct{flex:1;min-width:0;display:block}
+.chip .en{font-size:11px;color:#475569;display:block;font-weight:700;margin-top:2px;direction:ltr;text-align:right}
+.bins{display:grid;gap:8px;margin-top:12px}
+.bin{border:2px dashed #cbd5e1;border-radius:14px;padding:10px 12px;background:#fff;cursor:pointer;min-height:60px;transition:border-color .15s,background .15s}
+.bin .bt{display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:900;color:#334155}
+.bin .bi{font-size:22px;line-height:1;flex:none}
+.bin .bt > span:not(.bi){flex:1;min-width:0}
+.bin .bt .en{font-size:11px;color:#64748b;font-weight:700;display:block;direction:ltr;text-align:right}
+.bin .got{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.bin .got span{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:8px;padding:3px 8px;font-size:11.5px;font-weight:800}
+.bin.hot{border-color:#f59e0b;background:#fffbeb;border-style:solid}
+.bins.flow{grid-template-columns:1fr!important;gap:4px}
+.flow-arrow{text-align:center;font-size:18px;color:#059669;font-weight:900;line-height:1;padding:2px 0}
+.sim-fb{margin:10px 0 0;font-size:12px;font-weight:800;border-radius:12px;padding:9px 12px;line-height:1.6}
+.sim-fb.ok{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0}
+.sim-fb.no{background:#fff7ed;color:#9a3412;border:1px solid #fed7aa}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* confirm modal */
+.cf{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.65);display:grid;place-items:center;padding:16px}
+.cf-box{background:#fff;border-radius:20px;padding:18px;max-width:420px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.cf-box h3{margin:0 0 8px;font-size:17px;font-weight:900;color:#0f172a}
+.cf-lead,.cf-note{font-size:12.5px;font-weight:700;color:#475569;margin:0 0 10px;line-height:1.6}
+.cf-box ul{margin:0 0 12px;padding-inline-start:18px;font-size:12px;font-weight:700;color:#1e293b;line-height:1.7}
+.cf-act{display:flex;gap:8px}
+.cf-act button{flex:1;border:0;border-radius:12px;padding:11px;font-size:13.5px;font-weight:900;cursor:pointer}
+#cf-go{background:#059669;color:#fff}
+#cf-back{background:#e2e8f0;color:#0f172a}
 
 /* submit */
 .submit{background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:16px;text-align:center;box-shadow:0 18px 40px -30px rgba(0,0,0,.9)}
@@ -158,31 +187,7 @@ footer b{color:#34d399}
 .opt .oa{direction:rtl;text-align:right}
 .opt>span:not(.k){flex:1;min-width:0}
 .opt .k{text-transform:none;font-family:"Segoe UI",Tahoma,Arial,sans-serif}
-
-/* المهام العملية */
 .sim-h{direction:ltr}
-.sim-h .qn.task{width:auto;min-width:34px;padding:0 9px;height:30px;background:#059669;color:#fff;font-size:12px}
-.sim-t{flex:1;min-width:0}
-.sim-t .s-en{font-size:13.5px;font-weight:900;color:#0f172a;line-height:1.45}
-.sim-t .s-ar{font-size:12px;font-weight:700;color:#475569;direction:rtl;text-align:right;margin-top:2px}
-.story{display:flex;gap:10px;align-items:center;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:14px;padding:10px 12px;margin-top:10px}
-.story .av{font-size:28px;line-height:1;flex:none}
-.story .sa{font-size:12.5px;font-weight:800;color:#065f46;line-height:1.75;margin:0}
-.story .se{font-size:11.5px;font-weight:700;color:#047857;margin:2px 0 0;line-height:1.55}
-.sim-note{direction:rtl;text-align:right}
-.chip{display:flex;align-items:center;gap:9px;text-align:start;min-height:48px}
-.chip .ci{font-size:24px;line-height:1;flex:none}
-.chip .ct{display:block}
-.pool.wide{flex-direction:column;flex-wrap:nowrap}
-.pool.wide .chip{width:100%}
-.bin .bt{display:flex;align-items:center;gap:9px}
-.bin .bi{font-size:24px;line-height:1;flex:none}
-.bin{min-height:56px}
-.bins.flow{grid-template-columns:1fr!important;gap:4px}
-.flow-arrow{text-align:center;font-size:18px;color:#059669;font-weight:900;line-height:1}
-.sim-fb{margin:10px 0 0;font-size:12px;font-weight:800;border-radius:10px;padding:8px 10px;line-height:1.7}
-.sim-fb.ok{background:#ecfdf5;color:#047857}
-.sim-fb.no{background:#fff7ed;color:#9a3412}
 </style>
 </head>
 <body>
@@ -390,8 +395,8 @@ const SIMS = [
   { id:'s1', marks:5, n:1, ico:'🏫',
     title:'تجهيز معمل الكمبيوتر',
     en:'Set up the computer lab',
-    storyAr:'المدرسة فتحت معمل كمبيوتر جديد. ساعد مس منى تجهّز الأجهزة: حط كل جهاز في مكانه الصحيح في قائمة التجهيز.',
-    storyEn:'The school has a new computer lab. Help Ms. Mona by placing each device in the right column of her checklist.',
+    storyAr:'المدرسة فتحت معمل كمبيوتر جديد. ساعد مستر أحمد مشحوت يجهّز الأجهزة: حط كل جهاز في مكانه الصحيح في قائمة التجهيز.',
+    storyEn:'The school has a new computer lab. Help Mr. Ahmed Mashhout by placing each device in the right column of his checklist.',
     note:'اضغط على الجهاز، وبعدها اضغط على مكانه في القائمة.',
     bins:[ {id:'in', ico:'📥', t:'أجهزة إدخال', en:'Input devices'}, {id:'out', ico:'📤', t:'أجهزة إخراج', en:'Output devices'}, {id:'cpu', ico:'🧠', t:'المعالجة', en:'Processing (CPU)'} ],
     items:[

@@ -149,6 +149,40 @@ input,textarea{font-family:inherit}
 footer{text-align:center;font-size:11px;font-weight:700;color:#64748b;padding:6px 12px 20px}
 footer b{color:#34d399}
 @media (min-width:640px){ .bins{grid-template-columns:repeat(3,1fr)} }
+
+/* ترقيم الأسئلة وحروف الاختيارات ناحية الشمال بجانب السؤال الإنجليزي */
+.q-h{direction:ltr}
+.q-ar{direction:rtl;text-align:right}
+.tf{direction:ltr}
+.opt{direction:ltr;text-align:left}
+.opt .oa{direction:rtl;text-align:right}
+.opt>span:not(.k){flex:1;min-width:0}
+.opt .k{text-transform:none;font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+
+/* المهام العملية */
+.sim-h{direction:ltr}
+.sim-h .qn.task{width:auto;min-width:34px;padding:0 9px;height:30px;background:#059669;color:#fff;font-size:12px}
+.sim-t{flex:1;min-width:0}
+.sim-t .s-en{font-size:13.5px;font-weight:900;color:#0f172a;line-height:1.45}
+.sim-t .s-ar{font-size:12px;font-weight:700;color:#475569;direction:rtl;text-align:right;margin-top:2px}
+.story{display:flex;gap:10px;align-items:center;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:14px;padding:10px 12px;margin-top:10px}
+.story .av{font-size:28px;line-height:1;flex:none}
+.story .sa{font-size:12.5px;font-weight:800;color:#065f46;line-height:1.75;margin:0}
+.story .se{font-size:11.5px;font-weight:700;color:#047857;margin:2px 0 0;line-height:1.55}
+.sim-note{direction:rtl;text-align:right}
+.chip{display:flex;align-items:center;gap:9px;text-align:start;min-height:48px}
+.chip .ci{font-size:24px;line-height:1;flex:none}
+.chip .ct{display:block}
+.pool.wide{flex-direction:column;flex-wrap:nowrap}
+.pool.wide .chip{width:100%}
+.bin .bt{display:flex;align-items:center;gap:9px}
+.bin .bi{font-size:24px;line-height:1;flex:none}
+.bin{min-height:56px}
+.bins.flow{grid-template-columns:1fr!important;gap:4px}
+.flow-arrow{text-align:center;font-size:18px;color:#059669;font-weight:900;line-height:1}
+.sim-fb{margin:10px 0 0;font-size:12px;font-weight:800;border-radius:10px;padding:8px 10px;line-height:1.7}
+.sim-fb.ok{background:#ecfdf5;color:#047857}
+.sim-fb.no{background:#fff7ed;color:#9a3412}
 </style>
 </head>
 <body>
@@ -180,9 +214,9 @@ footer b{color:#34d399}
       <div class="grid2">
         <div class="mk"><div class="t">صح وخطأ<br><span class="en" style="font-size:10px">True / False</span></div><div class="v num">5</div></div>
         <div class="mk"><div class="t">اختيار من متعدد<br><span class="en" style="font-size:10px">Multiple Choice</span></div><div class="v num">5</div></div>
-        <div class="mk hi"><div class="t">مهمة 1: أجهزة الإدخال والإخراج<br><span class="en" style="font-size:10px">Input • Output • CPU</span></div><div class="v num">5</div></div>
-        <div class="mk hi"><div class="t">مهمة 2: وظيفة كل جهاز<br><span class="en" style="font-size:10px">Device → Function</span></div><div class="v num">5</div></div>
-        <div class="mk hi" style="grid-column:1 / -1"><div class="t">مهمة 3: كيف يعمل الكمبيوتر<br><span class="en" style="font-size:10px">Input Data → CPU → Output Information</span></div><div class="v num">5</div></div>
+        <div class="mk hi"><div class="t">مهمة 1: تجهيز معمل الكمبيوتر<br><span class="en" style="font-size:10px">Set up the computer lab</span></div><div class="v num">5</div></div>
+        <div class="mk hi"><div class="t">مهمة 2: مكتب المساعدة<br><span class="en" style="font-size:10px">Help desk: right device</span></div><div class="v num">5</div></div>
+        <div class="mk hi" style="grid-column:1 / -1"><div class="t">مهمة 3: بطاقة تهنئة بعيد ميلاد<br><span class="en" style="font-size:10px">Input Data → CPU → Output Information</span></div><div class="v num">5</div></div>
       </div>
 
       <div class="field">
@@ -233,9 +267,9 @@ footer b{color:#34d399}
         <div class="parts">
           <div><span>صح وخطأ</span><b class="num" id="res-tf">0 / 5</b></div>
           <div><span>اختيار من متعدد</span><b class="num" id="res-mcq">0 / 5</b></div>
-          <div><span>الإدخال والإخراج</span><b class="num" id="res-s1">0 / 5</b></div>
-          <div><span>وظيفة كل جهاز</span><b class="num" id="res-s2">0 / 5</b></div>
-          <div style="grid-column:1 / -1"><span>كيف يعمل الكمبيوتر</span><b class="num" id="res-s3">0 / 5</b></div>
+          <div><span>تجهيز المعمل</span><b class="num" id="res-s1">0 / 5</b></div>
+          <div><span>مكتب المساعدة</span><b class="num" id="res-s2">0 / 5</b></div>
+          <div style="grid-column:1 / -1"><span>بطاقة التهنئة</span><b class="num" id="res-s3">0 / 5</b></div>
         </div>
       </div>
 
@@ -351,55 +385,63 @@ const MCQ = [
 ];
 
 /* ====== المهام العملية ====== */
+const FIRST_TRY = true; /* true: البطاقة بتاخد درجة لو اتحطت صح من أول محاولة. غيّرها لـ false لو عايز المحاولات الحرة */
 const SIMS = [
-  { id:'s1', marks:5,
-    title:'أجهزة الإدخال والإخراج',
-    en:'Sort each device: Input, Output or CPU',
-    note:'اضغط على البطاقة، وبعدها اضغط على التصنيف الصحيح.',
-    bins:[ {id:'in', t:'جهاز إدخال', en:'Input'}, {id:'out', t:'جهاز إخراج', en:'Output'}, {id:'cpu', t:'المعالجة', en:'CPU'} ],
+  { id:'s1', marks:5, n:1, ico:'🏫',
+    title:'تجهيز معمل الكمبيوتر',
+    en:'Set up the computer lab',
+    storyAr:'المدرسة فتحت معمل كمبيوتر جديد. ساعد مس منى تجهّز الأجهزة: حط كل جهاز في مكانه الصحيح في قائمة التجهيز.',
+    storyEn:'The school has a new computer lab. Help Ms. Mona by placing each device in the right column of her checklist.',
+    note:'اضغط على الجهاز، وبعدها اضغط على مكانه في القائمة.',
+    bins:[ {id:'in', ico:'📥', t:'أجهزة إدخال', en:'Input devices'}, {id:'out', ico:'📤', t:'أجهزة إخراج', en:'Output devices'}, {id:'cpu', ico:'🧠', t:'المعالجة', en:'Processing (CPU)'} ],
     items:[
-      { id:'s1i1', t:'الكيبورد', en:'Keyboard', bin:'in', why:'الكيبورد بيدخل الحروف والأرقام إلى الكمبيوتر.' },
-      { id:'s1i2', t:'الكاميرا', en:'Camera', bin:'in', why:'الكاميرا بتدخل صور وفيديو إلى الكمبيوتر.' },
-      { id:'s1i3', t:'الطابعة', en:'Printer', bin:'out', why:'الطابعة بتخرج النصوص والصور على الورق.' },
-      { id:'s1i4', t:'السماعات', en:'Speakers', bin:'out', why:'السماعات بتخرج الصوت من الكمبيوتر.' },
-      { id:'s1i5', t:'وحدة المعالجة CPU', en:'CPU', bin:'cpu', why:'الـ CPU مش جهاز إدخال ولا إخراج: هو اللي بيعالج البيانات.' }
+      { id:'s1i1', ico:'⌨️', t:'الكيبورد', en:'Keyboard', bin:'in', why:'الكيبورد بيدخل الحروف والأرقام إلى الكمبيوتر.' },
+      { id:'s1i2', ico:'📷', t:'الكاميرا', en:'Camera', bin:'in', why:'الكاميرا بتدخل صور وفيديو إلى الكمبيوتر.' },
+      { id:'s1i3', ico:'🖨️', t:'الطابعة', en:'Printer', bin:'out', why:'الطابعة بتخرج النصوص والصور على الورق.' },
+      { id:'s1i4', ico:'🔊', t:'السماعات', en:'Speakers', bin:'out', why:'السماعات بتخرج الصوت من الكمبيوتر.' },
+      { id:'s1i5', ico:'🧠', t:'وحدة المعالجة CPU', en:'CPU', bin:'cpu', why:'الـ CPU مش جهاز إدخال ولا إخراج: هو اللي بيعالج البيانات.' }
     ] },
-  { id:'s2', marks:5,
-    title:'وظيفة كل جهاز',
-    en:'Match each device to its function',
-    note:'اقرأ وظيفة الجهاز، واضغط البطاقة وبعدها الوظيفة الصحيحة.',
+  { id:'s2', marks:5, n:2, ico:'🛟', wide:true,
+    title:'مكتب المساعدة',
+    en:'Help desk: choose the right device',
+    storyAr:'إنت شغّال في مكتب مساعدة الكمبيوتر في المدرسة. كل طالب عنده طلب، اختار له الجهاز المناسب.',
+    storyEn:'You work at the school computer help desk. Each student has a request. Choose the right device for each one.',
+    note:'اضغط على الطالب، وبعدها اضغط على الجهاز اللي يناسبه.',
     bins:[
-      {id:'type', t:'يكتب الحروف والأرقام', en:'Types letters and numbers'},
-      {id:'sndin', t:'يُدخل الصوت إلى الكمبيوتر', en:'Inputs sounds and audio'},
-      {id:'sndout', t:'يُخرج الصوت', en:'Outputs sound'},
-      {id:'print', t:'يطبع على الورق', en:'Prints texts or images on paper'},
-      {id:'speech', t:'يحوّل النص إلى كلام', en:'Changes text to speech'}
+      {id:'kb', ico:'⌨️', t:'الكيبورد', en:'Keyboard'},
+      {id:'mic', ico:'🎤', t:'الميكروفون', en:'Microphone'},
+      {id:'prn', ico:'🖨️', t:'الطابعة', en:'Printer'},
+      {id:'brl', ico:'✋', t:'جهاز برايل', en:'Braille terminal'},
+      {id:'tts', ico:'🗣️', t:'جهاز تحويل النص إلى كلام', en:'Speech synthesizer'}
     ],
     items:[
-      { id:'s2i1', t:'الكيبورد', en:'Keyboard', bin:'type', why:'الكيبورد بيُستخدم لكتابة الحروف والأرقام داخل الكمبيوتر.' },
-      { id:'s2i2', t:'الميكروفون', en:'Microphone', bin:'sndin', why:'الميكروفون بيُدخل الأصوات والصوت إلى الكمبيوتر.' },
-      { id:'s2i3', t:'السماعات', en:'Speakers', bin:'sndout', why:'السماعات بتُستخدم لإخراج الصوت من الكمبيوتر.' },
-      { id:'s2i4', t:'الطابعة', en:'Printer', bin:'print', why:'الطابعة بتطبع النصوص أو الصور على الورق.' },
-      { id:'s2i5', t:'جهاز تحويل النص إلى كلام', en:'Speech synthesizer', bin:'speech', why:'الـ Speech synthesizer بيحوّل النص المكتوب إلى كلام، وبيساعد غير القادرين على الكلام.' }
+      { id:'s2i1', ico:'👧', t:'نور عايزة تكتب واجبها.', en:'Nour wants to type her homework.', bin:'kb', why:'الكيبورد بيُستخدم لكتابة الحروف والأرقام داخل الكمبيوتر.' },
+      { id:'s2i2', ico:'👦', t:'عمر عايز يسجّل صوته في عرض تقديمي.', en:'Omar wants to record his voice for a presentation.', bin:'mic', why:'الميكروفون بيُدخل الأصوات إلى الكمبيوتر.' },
+      { id:'s2i3', ico:'👧', t:'مريم محتاجة تطبع بوستر الفصل على ورق.', en:'Mariam needs to print the class poster on paper.', bin:'prn', why:'الطابعة بتطبع النصوص أو الصور على الورق.' },
+      { id:'s2i4', ico:'👦', t:'يوسف مكفوف وعايز يقرا النص على الكمبيوتر.', en:'Youssef is blind and wants to read text on the computer.', bin:'brl', why:'جهاز برايل (Braille terminal) بيسمح للمكفوفين باستخدام الكمبيوتر.' },
+      { id:'s2i5', ico:'👧', t:'سلمى مش بتقدر تتكلم، وعايزة الكمبيوتر ينطق كلامها المكتوب.', en:'Salma cannot speak. She wants the computer to say her typed words.', bin:'tts', why:'الـ Speech synthesizer بيحوّل النص المكتوب إلى كلام.' }
     ] },
-  { id:'s3', marks:5,
-    title:'كيف يعمل الكمبيوتر',
-    en:'Input Data → CPU Processes → Output Information',
-    note:'صنّف كل خطوة: إدخال بيانات / معالجة / إخراج معلومات.',
-    bins:[ {id:'in', t:'إدخال بيانات', en:'Input Data'}, {id:'cpu', t:'معالجة', en:'CPU Processes'}, {id:'out', t:'إخراج معلومات', en:'Output Information'} ],
+  { id:'s3', marks:5, n:3, ico:'🎂', wide:true, flow:true,
+    title:'بطاقة تهنئة بعيد ميلاد',
+    en:'Make a birthday card: Input → CPU → Output',
+    storyAr:'سارة بتعمل بطاقة تهنئة لصاحبتها على الكمبيوتر. حدّد كل خطوة بتحصل في أنهي مرحلة: إدخال، معالجة، ولا إخراج.',
+    storyEn:'Sara is making a birthday card for her friend on the computer. Decide which stage each step belongs to.',
+    note:'اضغط على الخطوة، وبعدها اضغط على المرحلة الصحيحة.',
+    bins:[ {id:'in', ico:'📥', t:'1) إدخال بيانات', en:'Input Data'}, {id:'cpu', ico:'🧠', t:'2) معالجة', en:'CPU Processes'}, {id:'out', ico:'📤', t:'3) إخراج معلومات', en:'Output Information'} ],
     items:[
-      { id:'s3i1', t:'الطالب يكتب اسمه على الكيبورد', en:'The student types his name on the keyboard', bin:'in', why:'الكتابة على الكيبورد = إدخال بيانات.' },
-      { id:'s3i2', t:'الكمبيوتر يحسب ويعالج الاسم', en:'The computer calculates and processes the name', bin:'cpu', why:'المعالجة بتحصل داخل الـ CPU.' },
-      { id:'s3i3', t:'الشاشة تعرض الاسم', en:'The screen shows the name', bin:'out', why:'عرض النتيجة على الشاشة = إخراج معلومات.' },
-      { id:'s3i4', t:'الكاميرا ترسل صورة إلى الكمبيوتر', en:'The camera sends a photo into the computer', bin:'in', why:'إرسال صورة للكمبيوتر = إدخال بيانات.' },
-      { id:'s3i5', t:'الطابعة تطبع التقرير', en:'The printer prints the report', bin:'out', why:'الطباعة = إخراج المعلومات على الورق.' }
+      { id:'s3i1', ico:'⌨️', t:'سارة تكتب كلمات التهنئة على الكيبورد.', en:'Sara types the greeting on the keyboard.', bin:'in', why:'الكتابة على الكيبورد = إدخال بيانات.' },
+      { id:'s3i2', ico:'📷', t:'سارة تصوّر صاحبتها بالكاميرا والصورة تنتقل إلى الكمبيوتر.', en:'Sara takes a photo of her friend and it goes into the computer.', bin:'in', why:'إرسال صورة للكمبيوتر = إدخال بيانات.' },
+      { id:'s3i3', ico:'🧠', t:'الـ CPU يرتّب الكلام والصورة داخل البطاقة.', en:'The CPU arranges the text and photo inside the card.', bin:'cpu', why:'ترتيب البيانات وتجهيزها = معالجة داخل الـ CPU.' },
+      { id:'s3i4', ico:'🖥️', t:'البطاقة تظهر على الشاشة.', en:'The card appears on the screen.', bin:'out', why:'عرض النتيجة على الشاشة = إخراج معلومات.' },
+      { id:'s3i5', ico:'🖨️', t:'الطابعة تطبع البطاقة على ورق.', en:'The printer prints the card on paper.', bin:'out', why:'الطباعة = إخراج المعلومات على الورق.' }
     ] }
 ];
 </script>
 <script>
 /* ================= الحالة ================= */
 const state = { started:false, submitted:false, name:'', num:'', tf:{}, mcq:{}, sims:{} };
-SIMS.forEach(s => { state.sims[s.id] = { placed:{}, sel:null, wrong:0 }; });
+SIMS.forEach(s => { state.sims[s.id] = { placed:{}, sel:null, wrong:0, wrongItems:{}, fb:null }; });
+const simPts = s => s.items.filter(i => state.sims[s.id].placed[i.id] && (!FIRST_TRY || !state.sims[s.id].wrongItems[i.id])).length;
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 
@@ -440,7 +482,7 @@ function tfHtml(q, i){
 }
 function mcqHtml(q, i){
   const v = state.mcq[q.id];
-  const letters = ['أ','ب','ج','د'];
+  const letters = ['a','b','c','d'];
   return '<div class="q" id="w-'+q.id+'">'+
     '<div class="q-h"><span class="qn num">'+(i+1)+'</span><div class="q-t">'+
       '<p class="q-en en">'+esc(q.en)+'</p>'+
@@ -458,19 +500,25 @@ function simHtml(sim){
   const placedCount = sim.items.filter(function(i){ return st.placed[i.id]; }).length;
   const pool = sim.items.filter(function(i){ return !st.placed[i.id]; });
   const chip = function(i){
-    return '<button type="button" class="chip'+(st.sel===i.id?' sel':'')+'" data-sim="'+sim.id+'" data-item="'+i.id+'">'+esc(i.t)+'<span class="en">'+esc(i.en)+'</span></button>';
+    return '<button type="button" class="chip'+(st.sel===i.id?' sel':'')+'" data-sim="'+sim.id+'" data-item="'+i.id+'">'+
+      '<span class="ci">'+i.ico+'</span><span class="ct">'+esc(i.t)+'<span class="en">'+esc(i.en)+'</span></span></button>';
   };
+  const binHtml = function(b){
+    const got = sim.items.filter(function(i){ return st.placed[i.id] && i.bin===b.id; });
+    return '<div class="bin'+(st.sel?' hot':'')+'" data-sim="'+sim.id+'" data-bin="'+b.id+'">'+
+      '<div class="bt"><span class="bi">'+b.ico+'</span><span>'+esc(b.t)+'<span class="en">'+esc(b.en)+'</span></span></div>'+
+      '<div class="got">'+got.map(function(i){ return '<span>'+i.ico+' '+esc(i.t)+'</span>'; }).join('')+'</div></div>';
+  };
+  const bins = sim.flow ? sim.bins.map(binHtml).join('<div class="flow-arrow" aria-hidden="true">↓</div>') : sim.bins.map(binHtml).join('');
   return '<div class="sim" id="sim-'+sim.id+'">'+
-    '<div class="sim-h"><div class="t">'+esc(sim.title)+'<span class="en">'+esc(sim.en)+'</span></div>'+
+    '<div class="sim-h"><span class="qn task num">T'+sim.n+'</span>'+
+      '<div class="sim-t"><div class="s-en en">'+esc(sim.en)+'</div><div class="s-ar">'+esc(sim.title)+'</div></div>'+
       '<div class="b num'+(placedCount===sim.marks?' full':'')+'">'+placedCount+' / '+sim.marks+'</div></div>'+
-    '<p class="sim-note">'+esc(sim.note)+'</p>'+
-    '<div class="pool">'+(pool.length? pool.map(chip).join('') : '<span class="sim-note" style="margin:0">خلصت كل البطاقات ✓</span>')+'</div>'+
-    '<div class="bins">'+ sim.bins.map(function(b){
-      const got = sim.items.filter(function(i){ return st.placed[i.id] && i.bin===b.id; });
-      return '<div class="bin'+(st.sel?' hot':'')+'" data-sim="'+sim.id+'" data-bin="'+b.id+'">'+
-        '<div class="bt">'+esc(b.t)+'<span class="en">'+esc(b.en)+'</span></div>'+
-        '<div class="got">'+got.map(function(i){ return '<span>'+esc(i.t)+'</span>'; }).join('')+'</div></div>';
-    }).join('') +'</div>'+
+    '<div class="story"><span class="av">'+sim.ico+'</span><div><p class="sa">'+esc(sim.storyAr)+'</p><p class="se en">'+esc(sim.storyEn)+'</p></div></div>'+
+    '<p class="sim-note">'+esc(sim.note)+(FIRST_TRY?' • كل بطاقة بتاخد درجة لو حطيتها صح من أول محاولة.':'')+'</p>'+
+    '<div class="pool'+(sim.wide?' wide':'')+'">'+(pool.length? pool.map(chip).join('') : '<span class="sim-note" style="margin:0">خلصت كل البطاقات ✓</span>')+'</div>'+
+    '<div class="bins'+(sim.flow?' flow':'')+'">'+bins+'</div>'+
+    (st.fb ? '<p class="sim-fb '+(st.fb.ok?'ok':'no')+'" role="status">'+esc(st.fb.t)+'</p>' : '')+
   '</div>';
 }
 function sectionHtml(title, en, body, extra){
@@ -481,7 +529,7 @@ function renderExam(){
   $('parts').innerHTML =
     sectionHtml('صح أم خطأ','True / False', TF.map(tfHtml).join(''), 'ضع علامة أمام العبارة الصحيحة وعلامة أمام العبارة الخاطئة • 5 Marks') +
     sectionHtml('اختر الإجابة الصحيحة','Multiple Choice', MCQ.map(mcqHtml).join(''), 'اختر إجابة واحدة لكل سؤال • 5 Marks') +
-    sectionHtml('المهام العملية','Practical Tasks', SIMS.map(simHtml).join(''), 'كل مهمة 5 درجات: اضغط على البطاقة ثم على التصنيف الصحيح');
+    sectionHtml('المهام العملية','Practical Tasks', SIMS.map(simHtml).join(''), 'كل مهمة 5 درجات: اقرا السيناريو، اضغط على البطاقة ثم على المكان الصحيح • 15 Marks');
   updateProgress();
 }
 
@@ -526,9 +574,11 @@ document.addEventListener('click', function(e){
     const sim = SIMS.filter(function(s){return s.id===sid;})[0];
     const item = sim.items.filter(function(i){return i.id===st.sel;})[0];
     if(item.bin === bid){
-      st.placed[item.id] = true; st.sel = null; sfx('ok'); redrawSim(sid); updateProgress();
+      st.placed[item.id] = true; st.sel = null; st.fb = { ok:true, t:'✔ صح! ' + item.why }; sfx('ok'); redrawSim(sid); updateProgress();
     } else {
-      st.wrong++; st.sel = null; sfx('bad'); redrawSim(sid);
+      st.wrong++; st.wrongItems[item.id] = true; st.sel = null;
+      st.fb = { ok:false, t:'مش هنا 🤔 فكّر تاني وجرّب مكان تاني.' + (FIRST_TRY ? ' (البطاقة دي مش هتاخد درجة)' : '') };
+      sfx('bad'); redrawSim(sid);
     }
     return;
   }
@@ -604,8 +654,8 @@ function showConfirm(sims){
     '<p class="cf-lead">الأسئلة النظرية كاملة ✓، بس فيه مهام عملية لسه ما اكتملتش:</p>'+
     '<ul>'+sims.map(function(s){
       const st = state.sims[s.id];
-      const done = s.items.filter(function(i){return st.placed[i.id];}).length;
-      return '<li><b>'+esc(s.title)+':</b> عملت '+done+' من '+s.marks+'، وهتاخد '+done+' من '+s.marks+' درجات.</li>';
+      const done = s.items.filter(function(i){return st.placed[i.id];}).length, pts = simPts(s);
+      return '<li><b>'+esc(s.title)+':</b> خلّصت '+done+' من '+s.marks+' بطاقات، وهتاخد '+pts+' من '+s.marks+' درجات.</li>';
     }).join('')+'</ul>'+
     '<p class="cf-note">لو سلّمت دلوقتي، الدرجة بتتحسب من اللي عملته.</p>'+
     '<div class="cf-act"><button type="button" id="cf-go">سلّم على أي حال</button><button type="button" id="cf-back">رجوع أكمل</button></div></div>';
@@ -618,7 +668,7 @@ function scoreAll(){
   const tf = TF.filter(function(q){ return state.tf[q.id] === q.a; }).length;
   const mcq = MCQ.filter(function(q){ return state.mcq[q.id] === q.a; }).length;
   const per = {};
-  SIMS.forEach(function(s){ per[s.id] = s.items.filter(function(i){ return state.sims[s.id].placed[i.id]; }).length; });
+  SIMS.forEach(function(s){ per[s.id] = simPts(s); });
   const simTotal = per.s1 + per.s2 + per.s3;
   return { tf: tf, mcq: mcq, per: per, simTotal: simTotal, total: tf + mcq + simTotal };
 }
@@ -669,11 +719,12 @@ function renderReview(){
   });
   SIMS.forEach(function(sim){
     sim.items.forEach(function(it){
-      if(state.sims[sim.id].placed[it.id]) return;
+      const stt = state.sims[sim.id];
+      if(stt.placed[it.id] && !(FIRST_TRY && stt.wrongItems[it.id])) return;
       const bin = sim.bins.filter(function(b){return b.id===it.bin;})[0];
-      out.push('<div class="wrong"><span class="tag">'+esc(sim.title)+'</span>'+
+      out.push('<div class="wrong"><span class="tag">'+esc(sim.title)+(stt.placed[it.id]?' • صح بعد محاولة غلط':'')+'</span>'+
         '<p class="qq en">'+esc(it.en)+'</p><p class="qa">'+esc(it.t)+'</p>'+
-        '<div class="line"><span class="lb">التصنيف الصحيح:</span><span class="ok">'+esc(bin.t)+' — '+esc(bin.en)+'</span></div>'+
+        '<div class="line"><span class="lb">المكان الصحيح:</span><span class="ok">'+esc(bin.t)+' — '+esc(bin.en)+'</span></div>'+
         '<div class="why">'+esc(it.why)+'</div></div>');
     });
   });

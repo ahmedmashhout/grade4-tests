@@ -206,6 +206,50 @@ footer b{color:#34d399}
 .bin .got span .ar{display:block;font-size:10.5px;font-weight:700;color:#047857;direction:rtl;text-align:right}
 .sim-fb .en{display:block;direction:ltr;text-align:right;font-weight:800}
 .sim-fb .ar{display:block;direction:rtl;text-align:right;font-weight:700;margin-top:2px;opacity:.92}
+
+/* ===== polish ===== */
+:root{--g:#059669}
+body{font-size:15px;background:radial-gradient(1200px 500px at 50% -100px,#0f2f3a,#0b1320 60%) fixed,#0b1320}
+.top{box-shadow:0 8px 24px -12px rgba(0,0,0,.8)}
+.hd h1{font-size:15px}.hd .sub,.pill,.prog .c{font-size:12px}
+.card{border-radius:22px}.card-h{padding:18px}.card-b{padding:14px}
+.card-h p{font-size:12.5px;line-height:1.6}
+.mk .t{font-size:12px}.hint{font-size:12px}.field label{font-size:13px}
+.q-ar{font-size:13px}.opt .oa,.tf button .ar{font-size:12px}
+.q{padding:16px 14px}.tf button,.opt{min-height:52px}
+.opt:hover,.tf button:hover,.chip:hover,.bin:hover{border-color:#34d399}
+.chip .ct .ar,.bin .bt .ar,.sim-note .ar,.sim-fb .ar{font-size:12px}
+.sim{padding:14px 12px;border-radius:18px}
+.start,.submit button{min-height:52px;box-shadow:0 10px 20px -12px #047857}
+button:focus-visible,input:focus-visible{outline:3px solid #fbbf24;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+footer{font-size:12px;line-height:1.8}
+
+/* ===== computer simulator (task 3) ===== */
+.cur{background:#0f172a;color:#fff;border-radius:16px;padding:12px;margin-top:12px;direction:ltr}
+.cur .sn{color:#6ee7b7;font-size:12px;font-weight:900}
+.cur .pe{font-size:15px;font-weight:900;margin:2px 0}.cur .pa{font-size:13px;font-weight:700;color:#a7f3d0;direction:rtl;text-align:right}
+.typed{display:flex;gap:6px;margin-top:8px;align-items:center;font-weight:900;color:#a7f3d0;font-size:13px}
+.typed b{width:34px;height:38px;border-radius:9px;background:#1e293b;border:2px solid #334155;display:grid;place-items:center;font-size:18px;color:#fff}
+.typed b.on{border-color:#34d399;background:#065f46}
+.kb{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px;direction:ltr}
+.kb button{min-height:48px;border:2px solid #cbd5e1;border-bottom-width:5px;border-radius:10px;background:#fff;font-size:18px;font-weight:900;color:#0f172a;cursor:pointer}
+.kb button:active{border-bottom-width:2px;transform:translateY(3px)}
+.nds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;direction:ltr}
+.nd{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding:16px 4px 8px;background:#fff;border:2px solid #cbd5e1;border-radius:14px;cursor:pointer;min-height:104px;color:#0f172a;text-align:center}
+.nd:disabled{cursor:default;opacity:.75}
+.nd .ni{font-size:28px;line-height:1.1}.nd b{font-size:12px;font-weight:900}.nd small{font-size:11px;font-weight:700;color:#475569;direction:rtl}
+.nd.has{border-color:#f59e0b;background:#fffbeb;box-shadow:0 0 0 3px #fde68a}
+.nd.busy .ni{animation:spin 1s linear infinite;display:inline-block}
+.pk{position:absolute;top:-9px;inset-inline:6px;margin:auto;width:max-content;background:#f59e0b;color:#fff;font-style:normal;font-size:11px;font-weight:900;border-radius:999px;padding:1px 9px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.log{margin-top:12px;background:#020617;color:#4ade80;border-radius:12px;padding:10px 12px;font:12px/1.7 ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left;min-height:62px}
+.log .cu{display:inline-block;width:8px;height:13px;background:#4ade80;vertical-align:middle;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+.wd{margin-top:12px;border:2px solid #cbd5e1;border-radius:12px;overflow:hidden;direction:ltr;background:#fff}
+.wd .wt{background:#1d4ed8;color:#fff;font-size:12px;font-weight:800;padding:6px 10px}
+.wd .wp{min-height:70px;display:grid;place-items:center;font-size:34px;font-weight:900;color:#94a3b8;letter-spacing:6px}
+.wd .wp.show{color:#047857}
 </style>
 </head>
 <body>
@@ -239,7 +283,7 @@ footer b{color:#34d399}
         <div class="mk"><div class="t">اختيار من متعدد<br><span class="en" style="font-size:10px">Multiple Choice</span></div><div class="v num">5</div></div>
         <div class="mk hi"><div class="t">مهمة 1: فرز البرامج<br><span class="en" style="font-size:10px">Operating system or program?</span></div><div class="v num">5</div></div>
         <div class="mk hi"><div class="t">مهمة 2: مكتب المساعدة<br><span class="en" style="font-size:10px">Help desk: which program?</span></div><div class="v num">5</div></div>
-        <div class="mk hi" style="grid-column:1 / -1"><div class="t">مهمة 3: رحلة البيانات<br><span class="en" style="font-size:10px">Input Data → OS → CPU → Screen</span></div><div class="v num">5</div></div>
+        <div class="mk hi" style="grid-column:1 / -1"><div class="t">مهمة 3: محاكاة الكمبيوتر<br><span class="en" style="font-size:10px">Keyboard → OS → CPU → OS → Screen</span></div><div class="v num">5</div></div>
       </div>
 
       <div class="field">
@@ -310,7 +354,7 @@ footer b{color:#34d399}
   </div>
 </section>
 
-<footer>أ/ أحمد مشحوت &nbsp;•&nbsp; <b>رابعة ابتدائي</b> &nbsp;•&nbsp; Operating Systems</footer>
+<footer>Mr Ahmed Mashhout Abudalh &nbsp;•&nbsp; أ/ أحمد مشحوت أبوضلع<br><b>رابعة ابتدائي</b> &nbsp;•&nbsp; Operating Systems</footer>
 
 <iframe name="gf_target" id="gf_target" title="form target" style="position:fixed;left:0;top:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none"></iframe>
 <form id="gf_form" method="POST" target="gf_target" style="display:none">
@@ -444,31 +488,25 @@ const SIMS = [
       { id:'s2i4', ico:'👦', t:'يوسف الكمبيوتر بتاعه مش بيفتح أي برنامج خالص.', en:'Youssef’s computer does not open any program at all.', bin:'win', why:'الـ Windows هو نظام التشغيل اللي بيدير الأجهزة والبرامج ويفتحها.', whyEn:'Windows is the operating system that manages the hardware and software and opens the programs.' },
       { id:'s2i5', ico:'👧', t:'سلمى التابلت بتاعها مش بيفتح أي تطبيق.', en:'Salma’s tablet does not open any application.', bin:'android', why:'الأندرويد نظام تشغيل الموبايل والتابلت، وهو اللي بيشغّل التطبيقات.', whyEn:'Android is the operating system of phones and tablets, and it runs the applications.' }
     ] },
-  { id:'s3', marks:5, n:3, ico:'🔁', wide:true, flow:true,
-    title:'رحلة البيانات جوه الكمبيوتر',
-    en:'Data journey: from the keyboard to the screen',
-    storyAr:'سارة بتكتب كلمات التهنئة في MS Word. حدّد كل خطوة بتحصل فين في رحلة البيانات: من الكيبورد، لنظام التشغيل، للـ CPU، وبعدها تظهر على الشاشة.',
-    storyEn:'Sara is writing in MS Word. Decide where each step happens in the journey of the data, from the keyboard to the screen.',
-    note:'اضغط على الخطوة، وبعدها اضغط على المرحلة الصحيحة.', noteEn:'Tap the step, then tap the right stage.',
-    bins:[
-      {id:'in', ico:'⌨️', t:'1) إدخال البيانات', en:'Input Data'},
-      {id:'ossend', ico:'💻', t:'2) نظام التشغيل يبعتها للـ CPU', en:'OS sends data to the CPU'},
-      {id:'cpu', ico:'🧠', t:'3) الـ CPU يعالج', en:'CPU processes the data'},
-      {id:'osshow', ico:'🖥️', t:'4) نظام التشغيل يعرض المعلومات', en:'OS shows the information'}
-    ],
+  { id:'s3', marks:5, n:3, ico:'🖥️', sim:true,
+    title:'محاكاة عمل الكمبيوتر',
+    en:'Computer simulator: follow the data',
+    storyAr:'سارة عايزة تكتب كلمة EID في MS Word. اتبع رحلة البيانات جوه الكمبيوتر خطوة بخطوة: اكتب الكلمة، وبعدين اضغط على الجزء الصح في كل خطوة. هتشوف الكلمة بتظهر في Word بس لما الرحلة تخلص!',
+    storyEn:'Sara wants to type the word EID in MS Word. Follow the data inside the computer step by step: type the word, then tap the right part at each step. The word appears in Word only when the journey is finished!',
+    bins:[{id:'key',ico:'⌨️',en:'Keyboard',t:'لوحة المفاتيح'},{id:'os',ico:'💻',en:'Operating System',t:'نظام التشغيل'},{id:'cpu',ico:'🧠',en:'CPU',t:'وحدة المعالجة'},{id:'screen',ico:'🖥️',en:'Screen',t:'الشاشة'}],
     items:[
-      { id:'s3i1', ico:'✍️', t:'سارة بتكتب كلمات التهنئة على الكيبورد.', en:'Sara types the greeting on the keyboard.', bin:'in', why:'الكتابة على الكيبورد = إدخال بيانات للكمبيوتر.', whyEn:'Typing on the keyboard is input data to the computer.' },
-      { id:'s3i2', ico:'⌨️', t:'الحروف بتوصل من الكيبورد للكمبيوتر.', en:'The letters reach the computer from the keyboard.', bin:'in', why:'وصل البيانات من جهاز الإدخال للكمبيوتر = إدخال.', whyEn:'The data reaching the computer from an input device is input.' },
-      { id:'s3i3', ico:'💻', t:'نظام التشغيل بياخد البيانات ويبعتها لوحدة المعالجة.', en:'The operating system sends the data to the CPU.', bin:'ossend', why:'صفحة 24: نظام التشغيل هو اللي بيبعت البيانات للـ CPU.', whyEn:'Page 24: the operating system is the one that sends the data to the CPU.' },
-      { id:'s3i4', ico:'🧠', t:'الـ CPU بيحوّل البيانات لمعلومات مفيدة.', en:'The CPU converts the data into useful information.', bin:'cpu', why:'الـ CPU بيعالج البيانات ويحوّلها لمعلومات مفيدة.', whyEn:'The CPU processes the data and converts it into useful information.' },
-      { id:'s3i5', ico:'🖥️', t:'المعلومات بترجع لنظام التشغيل ويظهرها على الشاشة.', en:'The information goes back to the operating system and appears on the screen.', bin:'osshow', why:'نظام التشغيل بيستقبل المعلومات من الـ CPU ويعرضها على الشاشة.', whyEn:'The operating system receives the information from the CPU and shows it on the screen.' }
+      { id:'s3i1', ico:'⌨️', t:'اكتب كلمة EID على الكيبورد بالترتيب.', en:'Type the word EID on the keyboard.', bin:'key', why:'الكيبورد جهاز إدخال: بيدخل البيانات للكمبيوتر.', whyEn:'The keyboard is an input device: it enters data into the computer.' },
+      { id:'s3i2', ico:'💻', t:'أي جزء بيستقبل البيانات من الكيبورد؟', en:'Which part receives the data from the keyboard?', bin:'os', why:'نظام التشغيل هو اللي بياخد البيانات من جهاز الإدخال.', whyEn:'The operating system takes the data from the input device.' },
+      { id:'s3i3', ico:'🧠', t:'نظام التشغيل هيبعت البيانات فين عشان تتعالج؟', en:'Where does the operating system send the data to be processed?', bin:'cpu', why:'صفحة 24: نظام التشغيل هو اللي بيبعت البيانات للـ CPU.', whyEn:'Page 24: the operating system sends the data to the CPU.' },
+      { id:'s3i4', ico:'📄', t:'الـ CPU حوّل البيانات لمعلومات. مين بيستلمها؟', en:'The CPU turned the data into information. Who receives it back?', bin:'os', why:'الـ CPU بيرجّع المعلومات لنظام التشغيل.', whyEn:'The CPU sends the information back to the operating system.' },
+      { id:'s3i5', ico:'🖥️', t:'أي جزء بيعرض المعلومات لسارة؟', en:'Which part shows the information to Sara?', bin:'screen', why:'نظام التشغيل بيعرض المعلومات على الشاشة.', whyEn:'The operating system shows the information on the screen.' }
     ] }
 ];
 </script>
 <script>
 /* ================= الحالة ================= */
 const state = { started:false, submitted:false, name:'', num:'', tf:{}, mcq:{}, sims:{} };
-SIMS.forEach(s => { state.sims[s.id] = { placed:{}, sel:null, wrong:0, wrongItems:{}, fb:null }; });
+SIMS.forEach(s => { state.sims[s.id] = { placed:{}, sel:null, typed:'', wrong:0, wrongItems:{}, fb:null }; });
 const simPts = s => s.items.filter(i => state.sims[s.id].placed[i.id] && (!FIRST_TRY || !state.sims[s.id].wrongItems[i.id])).length;
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -524,7 +562,27 @@ function mcqHtml(q, i){
     '</div></div></div>';
 }
 function two(en, ar){ return '<span class="en">'+esc(en)+'</span>' + (ar && ar!==en ? '<span class="ar">'+esc(ar)+'</span>' : ''); }
-function simHtml(sim){
+const SIM3={word:'EID',keys:['D','S','E','M','I','A'],
+ nodes:[{id:'key',ico:'⌨️',en:'Keyboard',ar:'الكيبورد'},{id:'os',ico:'💻',en:'Operating System',ar:'نظام التشغيل'},{id:'cpu',ico:'🧠',en:'CPU',ar:'المعالج'},{id:'screen',ico:'🖥️',en:'Screen',ar:'الشاشة'},{id:'printer',ico:'🖨️',en:'Printer',ar:'الطابعة'},{id:'speaker',ico:'🔊',en:'Speaker',ar:'السماعة'}],
+ log:[['keyboard > keys pressed: E I D'],['os > data received from keyboard'],['os > sending data to cpu...','cpu > processing data...'],['cpu > information ready, sending to os'],['os > showing \"EID\" on the screen  OK']]};
+function simulatorHtml(sim){
+  const st=state.sims[sim.id], done=sim.items.filter(function(i){return st.placed[i.id];}).length, cur=sim.items.filter(function(i){return !st.placed[i.id];})[0];
+  const pos=[null,'key','os','cpu','os','screen'][done], info=done>=4, w=SIM3.word;
+  const nodes=SIM3.nodes.map(function(n){return '<button type="button" class="nd'+(pos===n.id?' has':'')+(n.id==='cpu'&&done===3?' busy':'')+'" data-sim="'+sim.id+'" data-node="'+n.id+'"'+((!cur||cur.id==='s3i1')?' disabled':'')+'><span class="ni">'+n.ico+'</span><b>'+n.en+'</b><small>'+n.ar+'</small>'+(pos===n.id?'<i class="pk">'+(info?'📄 INFO':'📦 DATA')+'</i>':'')+'</button>';}).join('');
+  const step=cur?('<div class="cur"><div class="sn">STEP '+(done+1)+' / '+sim.marks+'</div><div class="pe">'+esc(cur.en)+'</div><div class="pa">'+esc(cur.t)+'</div>'+
+    (cur.id==='s3i1'?'<div class="typed">Typed: '+w.split('').map(function(c,i){return '<b'+(i<st.typed.length?' class="on"':'')+'>'+(i<st.typed.length?c:'_')+'</b>';}).join('')+'</div><div class="kb">'+SIM3.keys.map(function(k){return '<button type="button" data-sim="'+sim.id+'" data-key="'+k+'">'+k+'</button>';}).join('')+'</div>':'')+'</div>')
+    :'<div class="cur"><div class="sn">DONE ✔</div><div class="pe">Journey complete! The word appeared in Word.</div><div class="pa">اكتملت الرحلة! الكلمة ظهرت في Word.</div></div>';
+  const lines=[].concat.apply([],SIM3.log.slice(0,done)).map(function(l){return '&gt; '+esc(l);}).join('<br>');
+  return '<div class="sim" id="sim-'+sim.id+'"><div class="sim-h"><span class="qn task num">T'+sim.n+'</span><div class="sim-t"><div class="s-en en">'+esc(sim.en)+'</div><div class="s-ar">'+esc(sim.title)+'</div></div><div class="b num'+(done===sim.marks?' full':'')+'">'+done+' / '+sim.marks+'</div></div>'+
+   '<div class="story"><span class="av">'+sim.ico+'</span><div><p class="se en">'+esc(sim.storyEn)+'</p><p class="sa">'+esc(sim.storyAr)+'</p></div></div>'+step+
+   '<div class="nds">'+nodes+'</div><div class="log">'+(lines||'&gt; system ready, waiting for input')+' <span class="cu"></span></div>'+
+   '<div class="wd"><div class="wt">📝 Document1 – MS Word</div><div class="wp'+(done>=5?' show':'')+'">'+(done>=5?w+' ✔':'…')+'</div></div>'+
+   '<p class="sim-note"><span class="en">Each step scores only if you get it right on the first try.</span><span class="ar">كل خطوة بتاخد درجة لو جاوبتها صح من أول محاولة.</span></p>'+
+   (st.fb?'<p class="sim-fb '+(st.fb.ok?'ok':'no')+'" role="status"><span class="en">'+esc(st.fb.en)+'</span><span class="ar">'+esc(st.fb.ar)+'</span></p>':'')+'</div>';
+}
+function stepOk(sim,st,it){st.placed[it.id]=true;st.fb={ok:true,en:'✔ Correct! '+it.whyEn,ar:'✔ صح! '+it.why};sfx('ok');redrawSim(sim.id);updateProgress();}
+function stepBad(sim,st,it,en,ar){st.wrongItems[it.id]=true;st.fb={ok:false,en:en,ar:ar};sfx('bad');redrawSim(sim.id);}
+function simHtml(sim){ if(sim.sim) return simulatorHtml(sim);
   const st = state.sims[sim.id];
   const placedCount = sim.items.filter(function(i){ return st.placed[i.id]; }).length;
   const pool = sim.items.filter(function(i){ return !st.placed[i.id]; });
@@ -594,6 +652,17 @@ document.addEventListener('click', function(e){
     state.mcq[id] = Number(mc.getAttribute('data-opt'));
     sfx('click'); refreshQ(id); updateProgress(); return; }
 
+  const nk = t.closest && t.closest('[data-node],[data-key]');
+  if(nk){ const sim = SIMS.filter(function(x){return x.id===nk.getAttribute('data-sim');})[0], st = state.sims[sim.id];
+    const it = sim.items.filter(function(i){return !st.placed[i.id];})[0]; if(!it) return;
+    if(nk.hasAttribute('data-key') && it.id==='s3i1'){ const k = nk.getAttribute('data-key'), w = SIM3.word;
+      if(k === w[st.typed.length]){ st.typed += k; sfx('click'); if(st.typed === w) stepOk(sim,st,it); else { st.fb = null; redrawSim(sim.id); } }
+      else stepBad(sim,st,it,'Wrong key! Type the letters of EID in order.','حرف غلط! اكتب حروف EID بالترتيب.');
+      return; }
+    if(nk.hasAttribute('data-node') && it.id!=='s3i1'){
+      if(nk.getAttribute('data-node') === it.bin) stepOk(sim,st,it);
+      else stepBad(sim,st,it,'Not this part 🤔 Think about what each part does.','مش الجزء ده 🤔 فكّر في وظيفة كل جزء.'); }
+    return; }
   const chip = t.closest && t.closest('.chip');
   if(chip){ const sid = chip.getAttribute('data-sim');
     state.sims[sid].sel = chip.getAttribute('data-item'); sfx('click'); redrawSim(sid); return; }

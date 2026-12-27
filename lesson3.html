@@ -140,8 +140,8 @@ mark{background:#fde68a;border-radius:3px}
       <label for="nm">Student Name <span>(اسم الطالب)</span> <em style="color:#e11d48">*</em></label>
       <input type="text" id="nm" placeholder="Enter your full name / اكتب اسمك..." autocomplete="name">
       <div id="clw" class="hide">
-      <label for="cl">Class / Group <span>(الفصل)</span> <em style="color:#e11d48">*</em></label>
-      <input type="text" id="cl" placeholder="e.g. 4/2 / اكتب فصلك...">
+      <label for="cl">Student Number <span>(رقم الطالب)</span> <em style="color:#e11d48">*</em></label>
+      <input type="text" id="cl" inputmode="numeric" autocomplete="off" placeholder="مثال: 12345 / e.g. 12345">
       </div>
       <p class="err" id="e0"></p>
       <button class="btn hide" id="go">Start the Exam 🚀 ابدأ الاختبار</button>
@@ -182,7 +182,7 @@ mark{background:#fde68a;border-radius:3px}
 <footer>Mr Ahmed Mashhout Abudalh • ا/ أحمد مشحوت أبوضلع</footer>
 <script>
 const FORM="https://docs.google.com/forms/d/e/1FAIpQLSeWqQp7xOvbJceM6o6H-LuCMwH4_mXvmU7hC2BlCwq_QUoANw/";
-const E={name:"entry.744018951",cls:"entry.991157010",score:"entry.453984918"};
+const E={name:"entry.744018951",num:"entry.991157010",score:"entry.453984918"};
 const TF=[
 ["Safe browsers can warn you before you enter an unsafe website.",true,"Choose browsers that warn you."],
 ["If you get a warning message, you should ignore it and continue.",false,"Talk to your teacher or a family member and avoid the site."],
@@ -268,8 +268,25 @@ T.forEach(t=>{const c=document.createElement("section");c.className="card";
   else note=`<div class="nt w">No special sign yet – all ${all} pages are shown, even the wrong ones. ${t.tip}</div>`;
   $("o_"+t.k).innerHTML=`<div class="cnt">About ${r.vis.length} result(s) for: <b>${esc(q)}</b></div>${r.vis.map(x=>item(x,r.any,0)).join("")||"<p>No results found.</p>"}${note}${r.hid.map(x=>item(x,r.any,1)).join("")}`;prog()};
  c.querySelector(".gb button").onclick=go;inp.onkeydown=e=>{if(e.key==="Enter")go()};$("tasks").appendChild(c)});
-$("go").onclick=()=>{const n=$("nm").value.trim(),c=$("cl").value.trim();
- if(n.length<3||!c){$("e0").textContent="Please enter your name and class first / اكتب اسمك وفصلك أولاً";return}
+/* Gate: student NUMBER is the sole linking basis; any non-empty name is accepted. */
+const CHECKNUM_URL = "https://script.google.com/macros/s/AKfycbwdXZMzi5pAfxbH0uSDeOEho9fcmfru8nUW-KiOkhKH24bvqlQl4VcBGFTKwWONNIHg/exec";
+let gateBusy = false;
+function arDigitsToLatin(s) { return String(s||"").replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0)-0x0660)).replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0)-0x06F0)).replace(/\s+/g,""); }
+async function checkNumberGate(num) {
+  try {
+    const res = await fetch(CHECKNUM_URL + "?action=checknum&num=" + encodeURIComponent(num), {cache:"no-store"});
+    const data = await res.json();
+    if (res.ok && data && data.ok === true && typeof data.found === "boolean") return {ok:true, found:data.found};
+    return {ok:false};
+  } catch(e) { return {ok:false}; }
+}
+$("go").onclick=async ()=>{if(gateBusy)return;const n=$("nm").value.trim(),c=arDigitsToLatin($("cl").value);
+ if(n.length<3||!/^\d{2,8}$/.test(c)){$("e0").textContent="Please enter your name and student number first / اكتب اسمك ورقم الطالب أولاً";return}
+ gateBusy=true;$("e0").textContent="بيتحقق من رقمك… / Checking your number…";
+ let res=await checkNumberGate(c); if(!res.ok) res=await checkNumberGate(c); gateBusy=false;
+ if(!res.ok){$("e0").textContent="مش عارفين نتأكد من رقمك دلوقتي. جرّب تاني بعد لحظة. / Could not confirm your number, try again.";return}
+ if(!res.found){$("e0").textContent="الرقم ده مش موجود في قايمة الأستاذ. راجع رقمك أو اسأل أ. أحمد. / This number is not on the teacher's list.";$("cl").focus();return}
+ $("cl").value=c;
  $("e0").textContent="";$("nm").disabled=$("cl").disabled=true;$("go").classList.add("hide");$("exam").classList.remove("hide");$("exam").scrollIntoView({behavior:"smooth"})};
 function tscore(t){const q=ans.q[t.k]||"";const r=run(t.data,q);const used=t.op(r.p);const ok=used&&r.vis.length>0&&r.vis.every(x=>t.exp.includes(x.id));return ok?2:used?1:0}
 $("fin").onclick=async()=>{if(done)return;done=true;$("fin").disabled=true;let s=0,th=0;
@@ -282,12 +299,12 @@ $("fin").onclick=async()=>{if(done)return;done=true;$("fin").disabled=true;let s
  T.forEach(t=>{const m=tscore(t);s+=m;$(MAP[t.k]).textContent=m+" / 2";$("f_"+t.k).innerHTML=`<div class="nt ${m===2?"":"w"}">${m===2?"🌟 Perfect! 2/2":"Correct search: <b>"+esc(t.best)+"</b> ("+m+"/2)"}</div>`});
  $("b1").textContent=th+" / 10";$("b2").textContent=img+" / 2";
  $("rn").textContent=$("nm").value.trim();
- $("rcl").textContent="Class: "+$("cl").value.trim();
+ $("rcl").textContent="Student Number / رقم الطالب: "+$("cl").value.trim();
  $("sc").textContent=s;$("rp").textContent="Percentage: "+Math.round(s/18*100)+"%";
  $("msg").textContent=s>=16?"🏆 Amazing! You are a Super Searcher!":s>=11?"🌟 Great job, Searcher!":"💪 Keep practicing – you can do it!";
  const st=$("st");st.className="rstatus";st.textContent="Sending your score… جاري إرسال الدرجة";
  $("res").classList.remove("hide");$("res").scrollIntoView({behavior:"smooth"});
- const p=new URLSearchParams();p.set(E.name,$("nm").value.trim());p.set(E.cls,$("cl").value.trim());p.set(E.score,s);
+ const p=new URLSearchParams();p.set(E.name,$("nm").value.trim());p.set(E.num,arDigitsToLatin($("cl").value));p.set(E.score,s);
  $("alt").href=FORM+"viewform?usp=pp_url&"+p.toString();
  try{await fetch(FORM+"formResponse",{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:p.toString()});
   st.textContent="✔ Score recorded successfully in Google Form! / تم تسجيل الدرجة بنجاح";

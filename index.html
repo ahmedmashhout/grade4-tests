@@ -112,8 +112,8 @@ footer{text-align:center;color:#64748b;font-size:13px;padding:10px 0 30px}
       <label for="nm">Student Name <span>(اسم الطالب)</span> <em style="color:#e11d48">*</em></label>
       <input type="text" id="nm" placeholder="Enter your full name / اكتب اسمك..." autocomplete="name">
       <div id="clw" class="hide">
-      <label for="cl">Class / Group <span>(الفصل)</span> <em style="color:#e11d48">*</em></label>
-      <input type="text" id="cl" placeholder="e.g. 4/2 / اكتب فصلك...">
+      <label for="cl">Student Number <span>(رقم الطالب)</span> <em style="color:#e11d48">*</em></label>
+      <input type="text" id="cl" inputmode="numeric" autocomplete="off" placeholder="مثال: 12345 / e.g. 12345">
       </div>
       <p class="err" id="e0"></p>
       <button class="btn hide" id="go">Start the Exam 🚀 ابدأ الاختبار</button>
@@ -143,7 +143,7 @@ footer{text-align:center;color:#64748b;font-size:13px;padding:10px 0 30px}
 
 <script>
 const FORM="https://docs.google.com/forms/d/e/1FAIpQLSeWqQp7xOvbJceM6o6H-LuCMwH4_mXvmU7hC2BlCwq_QUoANw/";
-const E={name:"entry.744018951",cls:"entry.991157010",score:"entry.453984918"};
+const E={name:"entry.744018951",num:"entry.991157010",score:"entry.453984918"};
 
     /* الإرسال عن طريق iframe مخفي: بنعرف إنه وصل لما الـiframe يحمّل صفحة جوجل. */
     function postToForm(actionUrl, params, timeoutMs) {
@@ -242,10 +242,26 @@ function drawM(){const L=$("mtL"),R=$("mtR");L.innerHTML=R.innerHTML="";
   b.onclick=()=>{if(done||selT===null)return;if(owner>=0)ans.p[owner]=-1;ans.p[selT]=di;selT=null;drawM();prog()};R.appendChild(b)})}
 drawM();
 
-$("go").onclick=()=>{const n=$("nm").value.trim(),c=$("cl").value.trim();
- if(n.length<3||!c){$("e0").textContent="Please enter your name and class first / اكتب اسمك وفصلك أولاً";return}
- $("e0").textContent="";$("nm").disabled=$("cl").disabled=true;$("go").classList.add("hide");$("exam").classList.remove("hide");
- $("exam").scrollIntoView({behavior:"smooth"})};
+/* Gate: student NUMBER is the sole linking basis; any non-empty name is accepted. */
+const CHECKNUM_URL = "https://script.google.com/macros/s/AKfycbwdXZMzi5pAfxbH0uSDeOEho9fcmfru8nUW-KiOkhKH24bvqlQl4VcBGFTKwWONNIHg/exec";
+let gateBusy = false;
+function arDigitsToLatin(s) { return String(s||"").replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0)-0x0660)).replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0)-0x06F0)).replace(/\s+/g,""); }
+async function checkNumberGate(num) {
+  try {
+    const res = await fetch(CHECKNUM_URL + "?action=checknum&num=" + encodeURIComponent(num), {cache:"no-store"});
+    const data = await res.json();
+    if (res.ok && data && data.ok === true && typeof data.found === "boolean") return {ok:true, found:data.found};
+    return {ok:false};
+  } catch(e) { return {ok:false}; }
+}
+$("go").onclick=async ()=>{if(gateBusy)return;const n=$("nm").value.trim(),c=arDigitsToLatin($("cl").value);
+ if(n.length<3||!/^\d{2,8}$/.test(c)){$("e0").textContent="Please enter your name and student number first / اكتب اسمك ورقم الطالب أولاً";return}
+ gateBusy=true;$("e0").textContent="بيتحقق من رقمك… / Checking your number…";
+ let res=await checkNumberGate(c); if(!res.ok) res=await checkNumberGate(c); gateBusy=false;
+ if(!res.ok){$("e0").textContent="مش عارفين نتأكد من رقمك دلوقتي. جرّب تاني بعد لحظة. / Could not confirm your number, try again.";return}
+ if(!res.found){$("e0").textContent="الرقم ده مش موجود في قايمة الأستاذ. راجع رقمك أو اسأل أ. أحمد. / This number is not on the teacher's list.";$("cl").focus();return}
+ $("cl").value=c;
+ $("e0").textContent="";$("nm").disabled=$("cl").disabled=true;$("go").classList.add("hide");$("exam").classList.remove("hide");$("exam").scrollIntoView({behavior:"smooth"})};
 
 $("fin").onclick=async()=>{
  if(done)return;done=true;$("fin").disabled=true;
@@ -257,11 +273,11 @@ $("fin").onclick=async()=>{
  let c1=0;document.querySelectorAll("#hunt .stg").forEach((d,i)=>{const bs=d.querySelectorAll(".op");const ok=ans.s[i]===ST[i][6];if(ok)c1++;bs[ST[i][6]].classList.add("ok");if(!ok)bs[ans.s[i]].classList.add("no")});
  s+=c1;
  let c2=ans.p.filter((v,i)=>v===i).length;s+=c2;drawM();
- $("res").classList.remove("hide");$("sc").textContent=s;$("rn").textContent=$("nm").value.trim();$("rcl").textContent="Class: "+$("cl").value.trim();
+ $("res").classList.remove("hide");$("sc").textContent=s;$("rn").textContent=$("nm").value.trim();$("rcl").textContent="Student Number / رقم الطالب: "+$("cl").value.trim();
  $("rp").textContent="Percentage: "+Math.round(s/20*100)+"%";$("r1").textContent=th+" / 10";$("r2").textContent=c1+" / 4";$("r3").textContent=c2+" / 6";
  $("msg").textContent=s>=17?"🏆 Amazing! You are a Master Explorer!":s>=12?"🌟 Great job, Explorer!":"💪 Keep exploring – you can do it!";
  $("st").className="rk";$("st").textContent="Sending your score… جاري إرسال الدرجة";$("res").scrollIntoView({behavior:"smooth"});
- const p=new URLSearchParams();p.set(E.name,$("nm").value.trim());p.set(E.cls,$("cl").value.trim());p.set(E.score,s);
+ const p=new URLSearchParams();p.set(E.name,$("nm").value.trim());p.set(E.num,arDigitsToLatin($("cl").value));p.set(E.score,s);
  $("alt").href=FORM+"viewform?usp=pp_url&"+p.toString();
  const sendScore = async function(){
   $("st").className="rk";$("st").textContent="Sending your score… / بيتم إرسال النتيجة للشيت…";
